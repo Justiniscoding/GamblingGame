@@ -12,13 +12,15 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -1156.0
 offset_top = -250.0
+offset_right = -1156.0
 grow_horizontal = 2
 grow_vertical = 0
 color = Color(0.10934054, 0.109340556, 0.10934054, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=862689853]
-position = Vector2(117, 518)
+position = Vector2(117, 734)
 texture = ExtResource("1_irs7l")
 
 [node name="Dialog" type="Label" parent="." unique_id=650739227]

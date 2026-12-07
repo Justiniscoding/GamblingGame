@@ -12,9 +12,8 @@ var showing_text = false
 func _ready() -> void:
 	set_process(false)
 
-	load_dialog(["this dialog system works", "isaiah is a jew"], load("res://icon.svg"))
-
 func load_dialog(dialog: Array[String], image: CompressedTexture2D) -> void:
+	show()
 	dialog_array = dialog
 	$Sprite2D.texture = image
 
@@ -22,11 +21,30 @@ func load_dialog(dialog: Array[String], image: CompressedTexture2D) -> void:
 	line_index = 0
 	char_index = 0
 
+	var tween = get_tree().create_tween()
+	tween.tween_property($ColorRect, "position:x", 0.0, 0.5)
+	tween.parallel().tween_property($Sprite2D, "position:y", 518, 0.5)
+
+	tween.play()
+
+	await tween.finished
+
 	showing_text = true
 	set_process(true)
 
 func close() -> void:
+	var tween = get_tree().create_tween()
+	tween.tween_property($ColorRect, "position:x", 1156, 0.5)
+	tween.parallel().tween_property($Sprite2D, "position:y", 734, 0.5)
+
+	tween.play()
+	await tween.finished
+
+	$ColorRect.position.x = -1156
+
 	hide()
+
+	DialogManager.hid_dialog()
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept"):

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bpx01q1elbkrg"]
 
+[ext_resource type="PackedScene" uid="uid://pajxdpp345i1" path="res://Scenes/dialog.tscn" id="1_3dryh"]
 [ext_resource type="PackedScene" uid="uid://b06ajiiaxrkr4" path="res://Scenes/player.tscn" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://chxyair50r08u" path="res://Scripts/interactable.gd" id="2_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://bb100jjblssc5" path="res://icon.svg" id="3_3dryh"]
@@ -8,6 +9,8 @@
 radius = 143.05594
 
 [node name="Game" type="Node2D" unique_id=1379867042]
+
+[node name="Dialog" parent="." unique_id=637467823 instance=ExtResource("1_3dryh")]
 
 [node name="Player" parent="." unique_id=988398546 instance=ExtResource("1_ebmjs")]
 position = Vector2(628, 325)

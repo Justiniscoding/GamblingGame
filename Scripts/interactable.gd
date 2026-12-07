@@ -32,7 +32,7 @@ func _ready() -> void:
 		set_process(false))
 
 func interaction() -> void:
-	pass
+	DialogManager.load_dialog(["yo this game works", "i love dialog system"], load("res://icon.svg"))
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):

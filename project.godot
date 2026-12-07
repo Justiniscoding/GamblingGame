@@ -22,7 +22,7 @@ DialogManager="*uid://btqwiiyd7sgve"
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/aspect="keep_height"
 
 [input]
 
