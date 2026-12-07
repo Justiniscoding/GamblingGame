@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://pajxdpp345i1"]
+
+[ext_resource type="Script" uid="uid://ctoyg3vrst7rk" path="res://Scenes/dialog.gd" id="1_edf0l"]
+[ext_resource type="Texture2D" uid="uid://bb100jjblssc5" path="res://icon.svg" id="1_irs7l"]
+
+[node name="Dialog" type="CanvasLayer" unique_id=637467823]
+layer = 9
+script = ExtResource("1_edf0l")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1859110740]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -250.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.10934054, 0.109340556, 0.10934054, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=862689853]
+position = Vector2(117, 518)
+texture = ExtResource("1_irs7l")
+
+[node name="Dialog" type="Label" parent="." unique_id=650739227]
+offset_left = 219.0
+offset_top = 440.0
+offset_right = 1115.0
+offset_bottom = 589.0
+theme_override_font_sizes/font_size = 33
+autowrap_mode = 2
+
+[node name="Press Enter" type="Label" parent="." unique_id=504296190]
+visible = false
+offset_left = 1024.0
+offset_top = 600.0
+offset_right = 1139.0
+offset_bottom = 630.0
+theme_override_font_sizes/font_size = 21
+text = "Press enter"

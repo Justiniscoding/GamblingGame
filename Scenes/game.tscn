@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bb100jjblssc5" path="res://icon.svg" id="3_3dryh"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xs5hf"]
-radius = 192.0651
+radius = 143.05594
 
 [node name="Game" type="Node2D" unique_id=1379867042]
 
@@ -24,5 +24,10 @@ texture = ExtResource("3_3dryh")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=494610069]
 shape = SubResource("CircleShape2D_xs5hf")
 
-[node name="Marker2D" type="Marker2D" parent="Interactable" unique_id=1742440442]
-position = Vector2(-1, -107)
+[node name="Control" type="Control" parent="Interactable" unique_id=1413523592]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1.0
+offset_top = -107.0
+offset_right = -1.0
+offset_bottom = -107.0

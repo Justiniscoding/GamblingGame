@@ -8,17 +8,21 @@ func _ready() -> void:
 	label = Label.new()
 	label.text = "Press E to interact"
 	label.visible = false
-	label.scale = Vector2(2, 2)
+
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.set_anchors_preset(Control.LayoutPreset.PRESET_CENTER)
 
-	var marker = get_node_or_null("Marker2D")
+	label.add_theme_font_size_override("font_size", 32)
+
+	var marker = get_node_or_null("Control")
 
 	if marker:
 		label.position = marker.position
 
 	add_child(label)
+
+	label.position -= label.size / 2.0
 
 	body_entered.connect(func (_body):
 		label.show()

@@ -14,6 +14,11 @@ config/name="Gambling Game"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Global="*uid://vskvreknjhc1"
+DialogManager="*uid://btqwiiyd7sgve"
+
 [display]
 
 window/stretch/mode="canvas_items"
