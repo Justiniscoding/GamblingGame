@@ -10,8 +10,6 @@ radius = 143.05594
 
 [node name="Game" type="Node2D" unique_id=1379867042]
 
-[node name="Dialog" parent="." unique_id=637467823 instance=ExtResource("1_3dryh")]
-
 [node name="Player" parent="." unique_id=988398546 instance=ExtResource("1_ebmjs")]
 position = Vector2(628, 325)
 
@@ -34,3 +32,5 @@ offset_left = -1.0
 offset_top = -107.0
 offset_right = -1.0
 offset_bottom = -107.0
+
+[node name="Dialog" parent="." unique_id=637467823 instance=ExtResource("1_3dryh")]

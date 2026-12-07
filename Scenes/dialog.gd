@@ -33,6 +33,16 @@ func load_dialog(dialog: Array[String], image: CompressedTexture2D) -> void:
 	set_process(true)
 
 func close() -> void:
+	showing_text = false
+	set_process(false)
+
+	$Dialog.text = ""
+	$"Press Enter".hide()
+
+	text_timer = 0
+	line_index = 0
+	char_index = 0
+
 	var tween = get_tree().create_tween()
 	tween.tween_property($ColorRect, "position:x", 1156, 0.5)
 	tween.parallel().tween_property($Sprite2D, "position:y", 734, 0.5)

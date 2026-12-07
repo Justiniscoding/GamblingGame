@@ -28,6 +28,9 @@ func _ready() -> void:
 		label.show()
 		set_process(true))
 	body_exited.connect(func (_body):
+		if DialogManager.showing_dialog:
+			DialogManager.close_dialog()
+		
 		label.hide()
 		set_process(false))
 
@@ -37,4 +40,3 @@ func interaction() -> void:
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		interaction()
-		print("yay!")
