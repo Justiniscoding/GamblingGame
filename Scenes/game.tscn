@@ -1,8 +1,28 @@
 [gd_scene format=3 uid="uid://bpx01q1elbkrg"]
 
 [ext_resource type="PackedScene" uid="uid://b06ajiiaxrkr4" path="res://Scenes/player.tscn" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://chxyair50r08u" path="res://Scripts/interactable.gd" id="2_wrm1d"]
+[ext_resource type="Texture2D" uid="uid://bb100jjblssc5" path="res://icon.svg" id="3_3dryh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xs5hf"]
+radius = 192.0651
 
 [node name="Game" type="Node2D" unique_id=1379867042]
 
 [node name="Player" parent="." unique_id=988398546 instance=ExtResource("1_ebmjs")]
 position = Vector2(628, 325)
+
+[node name="Interactable" type="Area2D" parent="." unique_id=1762884611]
+position = Vector2(211, 232)
+script = ExtResource("2_wrm1d")
+metadata/_custom_type_script = "uid://chxyair50r08u"
+
+[node name="Sprite2D" type="Sprite2D" parent="Interactable" unique_id=1889491459]
+modulate = Color(0.7720918, 0.7265585, 0, 1)
+texture = ExtResource("3_3dryh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=494610069]
+shape = SubResource("CircleShape2D_xs5hf")
+
+[node name="Marker2D" type="Marker2D" parent="Interactable" unique_id=1742440442]
+position = Vector2(-1, -107)
