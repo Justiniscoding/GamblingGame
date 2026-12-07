@@ -13,9 +13,13 @@ func _ready() -> void:
 	set_process(false)
 
 func load_dialog(dialog: Array[String], image: CompressedTexture2D) -> void:
+	if showing_text == true or is_processing() or visible:
+		return
+
 	show()
 	dialog_array = dialog
 	$Sprite2D.texture = image
+	$Dialog.text = ""
 
 	text_timer = 0
 	line_index = 0
@@ -33,6 +37,9 @@ func load_dialog(dialog: Array[String], image: CompressedTexture2D) -> void:
 	set_process(true)
 
 func close() -> void:
+	if get_tree() == null:
+		return
+
 	showing_text = false
 	set_process(false)
 
@@ -44,10 +51,12 @@ func close() -> void:
 	char_index = 0
 
 	var tween = get_tree().create_tween()
-	tween.tween_property($ColorRect, "position:x", 1156, 0.5)
-	tween.parallel().tween_property($Sprite2D, "position:y", 734, 0.5)
+
+	tween.tween_property($ColorRect, "position:x", 1156, 0.35)
+	tween.parallel().tween_property($Sprite2D, "position:y", 734, 0.35)
 
 	tween.play()
+
 	await tween.finished
 
 	$ColorRect.position.x = -1156
