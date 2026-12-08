@@ -50,11 +50,10 @@ func _ready() -> void:
 
 		Global.set_interaction(true)
 		exited()
-		
-		await Global.quick_tween(label, 'modulate:a', 0.0, 0.35).finished
-		label.hide()
 		set_process(false)
-		)
+
+		await Global.quick_tween(label, 'modulate:a', 0.0, 0.35).finished
+		label.hide())
 	
 	Global.interaction_ended.connect(func ():
 		if has_overlapping_bodies() and Global.can_interact:

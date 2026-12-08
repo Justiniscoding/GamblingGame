@@ -26,9 +26,9 @@ func calculate_win() -> void:
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("space"):
-		Global.change_money(-10)
+		if not is_spinning and visible:
+			Global.change_money(-10)
 
-		if not is_spinning:
 			for i in range($Slots.get_child_count()):
 				$Slots.get_child(i).get_child(0).start(200 * (i + 1))
 
