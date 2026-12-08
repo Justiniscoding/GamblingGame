@@ -5,6 +5,15 @@ var label: Label
 
 var interaction_text = "Press E to interact"
 
+func show_interaction() -> void:
+	label.show()
+
+	Global.set_interaction(false)
+
+	Global.quick_tween(label, "modulate:a", 1.0, 0.15)
+	set_process(true)
+	entered()
+
 func _ready() -> void:
 	label = Label.new()
 	label.text = interaction_text
@@ -28,19 +37,34 @@ func _ready() -> void:
 	label.position -= label.size / 2.0
 
 	body_entered.connect(func (_body):
-		label.show()
-		Global.quick_tween(label, "modulate:a", 1.0, 0.15)
-		set_process(true))
+		if not Global.can_interact:
+			return
+		show_interaction())
+
+
 	body_exited.connect(func (_body):
 		if DialogManager.showing_dialog:
 			DialogManager.close_dialog()
+
+		Global.set_interaction(true)
 		
 		await Global.quick_tween(label, 'modulate:a', 0.0, 0.35).finished
 		label.hide()
-		set_process(false))
+		set_process(false)
+		exited())
+	
+	Global.interaction_ended.connect(func ():
+		if has_overlapping_bodies() and Global.can_interact:
+			show_interaction())
 
 func interaction() -> void:
-	DialogManager.load_dialog(["yo this game wors", "i love dialog system"], load("res://icon.svg"))
+	pass
+
+func entered() -> void:
+	pass
+
+func exited() -> void:
+	pass
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://i271xi6dyswx"]
+
+[ext_resource type="Script" uid="uid://ckfv2aopwt60y" path="res://Scripts/gambling_machine.gd" id="1_pcxak"]
+
+[node name="Gambling Machine" type="Area2D" unique_id=818452679]
+script = ExtResource("1_pcxak")

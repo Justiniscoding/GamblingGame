@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b06ajiiaxrkr4" path="res://Scenes/player.tscn" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://chxyair50r08u" path="res://Scripts/interactable.gd" id="2_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://bb100jjblssc5" path="res://icon.svg" id="3_3dryh"]
+[ext_resource type="PackedScene" uid="uid://i271xi6dyswx" path="res://Scenes/gambling_machine.tscn" id="5_wowpa"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xs5hf"]
 radius = 143.05594
@@ -35,3 +36,13 @@ offset_bottom = -107.0
 
 [node name="Dialog" parent="." unique_id=637467823 instance=ExtResource("1_3dryh")]
 visible = false
+
+[node name="Gambling Machine" parent="." unique_id=818452679 instance=ExtResource("5_wowpa")]
+position = Vector2(426, 67)
+
+[node name="Sprite2D" type="Sprite2D" parent="Gambling Machine" unique_id=2141180346]
+modulate = Color(0.7720918, 0.7265585, 0, 1)
+texture = ExtResource("3_3dryh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gambling Machine" unique_id=1982701247]
+shape = SubResource("CircleShape2D_xs5hf")
