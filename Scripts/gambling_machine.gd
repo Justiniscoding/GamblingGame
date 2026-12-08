@@ -26,7 +26,7 @@ func interaction() -> void:
 	ui_node.get_node("ColorRect").color.a = 0
 	ui_node.show()
 
-	await Global.quick_tween(ui_node.get_node("ColorRect"), "color:a", 0.3, 0.3).finished
+	await Global.quick_tween(ui_node.get_node("ColorRect"), "color:a", 0.7, 0.3).finished
 	await Global.quick_tween(scene, "scale", Vector2.ONE, 0.3).finished
 
 

@@ -25,7 +25,7 @@ func _ready() -> void:
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.set_anchors_preset(Control.LayoutPreset.PRESET_CENTER)
 
-	label.add_theme_font_size_override("font_size", 32)
+	label.add_theme_font_size_override("font_size", 8)
 
 	label.modulate.a = 0
 

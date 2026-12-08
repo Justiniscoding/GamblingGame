@@ -1,17 +1,19 @@
 [gd_scene format=3 uid="uid://b06ajiiaxrkr4"]
 
 [ext_resource type="Script" uid="uid://cels2or28fd61" path="res://Scripts/player.gd" id="1_cvnsp"]
-[ext_resource type="Texture2D" uid="uid://bb100jjblssc5" path="res://icon.svg" id="1_v0iea"]
+[ext_resource type="Texture2D" uid="uid://ydou66lqabyj" path="res://Art/Casino Owner For MFG JAM.png" id="2_cvnsp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xs5hf"]
-size = Vector2(119, 118)
+size = Vector2(14, 18)
 
 [node name="Player" type="CharacterBody2D" unique_id=988398546]
 script = ExtResource("1_cvnsp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1937648532]
-position = Vector2(1.5, -2)
+position = Vector2(0, 6)
 shape = SubResource("RectangleShape2D_xs5hf")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1184085038]
-texture = ExtResource("1_v0iea")
+texture = ExtResource("2_cvnsp")
+hframes = 10
+frame = 3
