@@ -1,8 +1,15 @@
 extends Node2D
 
 signal interaction_ended
+signal money_changed
 
 var can_interact = true
+
+var money = 500
+
+func change_money(gain: int) -> void:
+	money += gain
+	money_changed.emit()
 
 func set_interaction(interaction: bool) -> void:
 	can_interact = interaction
