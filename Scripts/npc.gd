@@ -2,6 +2,7 @@ extends Area2D
 
 var label: Label
 var thisDialogPlaying = false
+var canInteract = false
 
 func _ready() -> void:
 	label = Label.new()
@@ -25,10 +26,10 @@ func _ready() -> void:
 
 	body_entered.connect(func (_body):
 		label.show()
-		set_process(true))
+		canInteract = true)
 	body_exited.connect(func (_body):
 		label.hide()
-		set_process(false))
+		canInteract = false)
 
 func interaction() -> void:
 	DialogManager.load_dialog(["yo this game works", "i love dialog system"], load("res://icon.svg"))
@@ -63,7 +64,7 @@ func walk(targetX, targetY, thisDialog) -> bool:
 	
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("interact"):
+	if Input.is_action_just_pressed("interact") and canInteract:
 		interaction()
 		thisDialogPlaying = true
 		print("yay!")
