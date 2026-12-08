@@ -5,6 +5,9 @@ var playing_dialog = false
 func interaction() -> void:
 	DialogManager.load_dialog(["i am an npc", "i do npc things"], load("res://icon.svg"))
 	playing_dialog = true
+
+func exited() -> void:
+	playing_dialog = false
 	
 func walk(targetX, targetY, thisDialog) -> bool:
 	var deltaX = targetX - position.x
@@ -36,7 +39,4 @@ func walk(targetX, targetY, thisDialog) -> bool:
 
 
 func _physics_process(_delta: float) -> void:
-	if not DialogManager.showing_dialog and playing_dialog:
-		playing_dialog = false
-	
 	walk(1000, 500, playing_dialog)

@@ -18,9 +18,10 @@ func interaction() -> void:
 		scene.show()
 	else:
 		scene = machine_scene.instantiate()
-		scene.scale = Vector2.ZERO
 		scene.name = name
 		ui_node.add_child(scene)
+
+	scene.scale = Vector2.ZERO
 
 	ui_node.get_node("ColorRect").color.a = 0
 	ui_node.show()
