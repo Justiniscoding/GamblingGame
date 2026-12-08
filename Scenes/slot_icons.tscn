@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cyjr2n4p8mjl"]
+
+[ext_resource type="Texture2D" uid="uid://bhxwaluxxvf24" path="res://Art/slotmachineicons.png" id="1_tlend"]
+[ext_resource type="Script" uid="uid://pnile5cr6bxj" path="res://Scripts/slot_icons.gd" id="1_vh4a2"]
+
+[node name="Slot Icons" type="Node2D" unique_id=1662630286]
+script = ExtResource("1_vh4a2")
+
+[node name="Sprite1" type="Sprite2D" parent="." unique_id=458907737]
+position = Vector2(0, -48)
+texture = ExtResource("1_tlend")
+
+[node name="Sprite2" type="Sprite2D" parent="." unique_id=805681918]
+position = Vector2(0, -176)
+texture = ExtResource("1_tlend")

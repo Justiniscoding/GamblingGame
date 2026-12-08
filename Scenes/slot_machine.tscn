@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cox7osun7kfym"]
+
+[ext_resource type="PackedScene" uid="uid://cyjr2n4p8mjl" path="res://Scenes/slot_icons.tscn" id="1_03c2u"]
+
+[node name="Slot Machine" type="Node2D" unique_id=485134039]
+
+[node name="Label" type="Label" parent="." unique_id=841247721]
+offset_left = 266.0
+offset_top = 32.0
+offset_right = 885.0
+offset_bottom = 169.0
+theme_override_font_sizes/font_size = 100
+text = "slot machine"
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=700894950]
+clip_children = 1
+position = Vector2(400, 232)
+scale = Vector2(2, 2)
+polygon = PackedVector2Array(0, 0, 64, 0, 64, 64, 0, 64)
+
+[node name="Slot Icons" parent="Polygon2D" unique_id=1662630286 instance=ExtResource("1_03c2u")]
+position = Vector2(32, 32)
+scale = Vector2(2, 2)

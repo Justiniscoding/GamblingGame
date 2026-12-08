@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://chxyair50r08u" path="res://Scripts/interactable.gd" id="2_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://bb100jjblssc5" path="res://icon.svg" id="3_3dryh"]
 [ext_resource type="PackedScene" uid="uid://i271xi6dyswx" path="res://Scenes/gambling_machine.tscn" id="5_wowpa"]
+[ext_resource type="PackedScene" uid="uid://cox7osun7kfym" path="res://Scenes/slot_machine.tscn" id="6_i6g32"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xs5hf"]
 radius = 143.05594
@@ -12,7 +13,7 @@ radius = 143.05594
 [node name="Game" type="Node2D" unique_id=1379867042]
 
 [node name="Player" parent="." unique_id=988398546 instance=ExtResource("1_ebmjs")]
-position = Vector2(628, 325)
+position = Vector2(628, 373)
 
 [node name="Interactable" type="Area2D" parent="." unique_id=1762884611]
 position = Vector2(211, 232)
@@ -37,11 +38,21 @@ offset_bottom = -107.0
 [node name="Dialog" parent="." unique_id=637467823 instance=ExtResource("1_3dryh")]
 visible = false
 
+[node name="Machine UI" type="CanvasLayer" parent="." unique_id=519472404]
+layer = 10
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Machine UI" unique_id=251378991]
+offset_right = 1154.0
+offset_bottom = 692.0
+color = Color(0, 0, 0, 0.627451)
+
 [node name="Gambling Machine" parent="." unique_id=818452679 instance=ExtResource("5_wowpa")]
-position = Vector2(426, 67)
+position = Vector2(687, 158)
+machine_scene = ExtResource("6_i6g32")
 
 [node name="Sprite2D" type="Sprite2D" parent="Gambling Machine" unique_id=2141180346]
-modulate = Color(0.7720918, 0.7265585, 0, 1)
+modulate = Color(0.8829469, 0.23559007, 0.76684505, 1)
 texture = ExtResource("3_3dryh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Gambling Machine" unique_id=1982701247]
