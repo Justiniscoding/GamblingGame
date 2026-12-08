@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bb100jjblssc5" path="res://icon.svg" id="3_3dryh"]
 [ext_resource type="PackedScene" uid="uid://i271xi6dyswx" path="res://Scenes/gambling_machine.tscn" id="5_wowpa"]
 [ext_resource type="PackedScene" uid="uid://cox7osun7kfym" path="res://Scenes/slot_machine.tscn" id="6_i6g32"]
+[ext_resource type="PackedScene" uid="uid://bqb5sfag2u8sj" path="res://Scenes/npc.tscn" id="7_1l0tm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xs5hf"]
 radius = 143.05594
@@ -14,6 +15,8 @@ radius = 143.05594
 
 [node name="Player" parent="." unique_id=988398546 instance=ExtResource("1_ebmjs")]
 position = Vector2(628, 373)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=492009001]
 
 [node name="Interactable" type="Area2D" parent="." unique_id=1762884611]
 position = Vector2(211, 232)
@@ -57,3 +60,21 @@ texture = ExtResource("3_3dryh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Gambling Machine" unique_id=1982701247]
 shape = SubResource("CircleShape2D_xs5hf")
+
+[node name="NPC" parent="." unique_id=957300546 instance=ExtResource("7_1l0tm")]
+
+[node name="Sprite2D" type="Sprite2D" parent="NPC" unique_id=99731866]
+modulate = Color(1, 0.7238116, 0.5856372, 1)
+texture = ExtResource("3_3dryh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC" unique_id=1725841079]
+shape = SubResource("CircleShape2D_xs5hf")
+
+[node name="Control" type="Control" parent="NPC" unique_id=826778730]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1.0
+offset_top = -107.0
+offset_right = -1.0
+offset_bottom = -107.0
+metadata/_edit_use_anchors_ = true
