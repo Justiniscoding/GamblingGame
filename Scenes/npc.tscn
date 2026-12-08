@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bqb5sfag2u8sj"]
+
+[ext_resource type="Texture2D" uid="uid://bb100jjblssc5" path="res://icon.svg" id="1_acqhf"]
+[ext_resource type="Script" uid="uid://cv04xexk0yc42" path="res://Scenes/npc.gd" id="1_xxsvc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxsvc"]
+atlas = ExtResource("1_acqhf")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b0k6i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xxsvc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g6unj"]
+radius = 99.585785
+
+[node name="NPC" type="Area2D" unique_id=957300546]
+script = ExtResource("1_xxsvc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=459038563]
+sprite_frames = SubResource("SpriteFrames_b0k6i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2045906176]
+position = Vector2(0.25, -0.125)
+shape = SubResource("CircleShape2D_g6unj")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="body_exited"]
