@@ -52,17 +52,6 @@ texture = ExtResource("3_3dryh")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Slot Machine1" unique_id=1982701247]
 shape = SubResource("CircleShape2D_xs5hf")
 
-[node name="Slot Machine2" parent="." unique_id=1682019671 instance=ExtResource("5_wowpa")]
-position = Vector2(905, 486)
-machine_scene = ExtResource("6_i6g32")
-
-[node name="Sprite2D" type="Sprite2D" parent="Slot Machine2" unique_id=36606506]
-modulate = Color(0.8829469, 0.23559007, 0.76684505, 1)
-texture = ExtResource("3_3dryh")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Slot Machine2" unique_id=1539786047]
-shape = SubResource("CircleShape2D_xs5hf")
-
 [node name="NPC" parent="." unique_id=957300546 instance=ExtResource("7_1l0tm")]
 
 [node name="Sprite2D" type="Sprite2D" parent="NPC" unique_id=99731866]
@@ -80,3 +69,15 @@ offset_top = -107.0
 offset_right = -1.0
 offset_bottom = -107.0
 metadata/_edit_use_anchors_ = true
+
+[node name="Slot Machine3" parent="." unique_id=1443113447 instance=ExtResource("5_wowpa")]
+position = Vector2(95, 110)
+text = "Open dice"
+
+[node name="Sprite2D" type="Sprite2D" parent="Slot Machine3" unique_id=1994646452]
+modulate = Color(0.8829469, 0.23559007, 0.76684505, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_3dryh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Slot Machine3" unique_id=569854715]
+shape = SubResource("CircleShape2D_xs5hf")

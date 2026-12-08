@@ -27,7 +27,7 @@ func load_dialog(dialog: Array[String], image: CompressedTexture2D) -> void:
 
 	var tween = get_tree().create_tween()
 	tween.tween_property($ColorRect, "position:x", 0.0, 0.5)
-	tween.parallel().tween_property($Sprite2D, "position:y", 518, 0.5)
+	tween.parallel().tween_property($Sprite2D, "position:y", 149, 0.5)
 
 	tween.play()
 
@@ -52,14 +52,14 @@ func close() -> void:
 
 	var tween = get_tree().create_tween()
 
-	tween.tween_property($ColorRect, "position:x", 1156, 0.35)
-	tween.parallel().tween_property($Sprite2D, "position:y", 734, 0.35)
+	tween.tween_property($ColorRect, "position:x", 320, 0.35)
+	tween.parallel().tween_property($Sprite2D, "position:y", 197, 0.35)
 
 	tween.play()
 
 	await tween.finished
 
-	$ColorRect.position.x = -1156
+	$ColorRect.position.x = -320
 
 	hide()
 
