@@ -3,7 +3,7 @@ extends Interactable
 @export var machine_scene: PackedScene
 @export var text := "Open slot machine"
 
-var ui_node
+var ui_node: Node
 
 func _ready() -> void:
 	interaction_text = text
@@ -12,9 +12,15 @@ func _ready() -> void:
 	ui_node = get_parent().get_node("Machine UI")
 
 func interaction() -> void:
-	var scene = machine_scene.instantiate()
-	scene.scale = Vector2.ZERO
-	ui_node.add_child(scene)
+	var scene
+	if ui_node.has_node(str(name)):
+		scene = ui_node.get_node(str(name))
+		scene.show()
+	else:
+		scene = machine_scene.instantiate()
+		scene.scale = Vector2.ZERO
+		scene.name = name
+		ui_node.add_child(scene)
 
 	ui_node.get_node("ColorRect").color.a = 0
 	ui_node.show()
@@ -24,8 +30,7 @@ func interaction() -> void:
 
 
 func exited() -> void:
-	ui_node.hide()
-
 	for child in ui_node.get_children():
-		if child is Node2D:
-			child.queue_free()
+		if not child is ColorRect:
+			child.hide()
+	ui_node.hide()

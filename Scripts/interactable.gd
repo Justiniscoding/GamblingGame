@@ -15,6 +15,8 @@ func show_interaction() -> void:
 	entered()
 
 func _ready() -> void:
+	set_process(false)
+
 	label = Label.new()
 	label.text = interaction_text
 	label.visible = false

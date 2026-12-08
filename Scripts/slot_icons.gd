@@ -4,20 +4,19 @@ var speed = 550.0
 
 var stopping = false
 
+func start(spin_speed: float) -> void:
+	speed = spin_speed
+	set_process(true)
+
+func _ready() -> void:
+	set_process(false)
+
+func stop() -> void:
+	$Sprite1.position.y = snapped($Sprite1.position.y, 32) - 16
+	$Sprite2.position.y = snapped($Sprite2.position.y, 32) - 16
+	set_process(false)
+
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("space"):
-		stopping = true
-	
-	if stopping:
-		speed = max(lerp(speed, 0.0, 0.6 * delta), 10.0)
- 
-		if abs($Sprite1.position.y - (snapped($Sprite1.position.y, 32) - 16)) < 1 and speed < 15:
-			$Sprite1.position.y = snapped($Sprite1.position.y, 32) - 16
-			$Sprite2.position.y = snapped($Sprite2.position.y, 32) - 16
-
-			set_process(false)
-			return
-
 	$Sprite1.position.y += speed * delta
 	$Sprite2.position.y += speed * delta
 
