@@ -60,6 +60,7 @@ func goToNextMarker() -> void:
 	navAgent.target_position = currentSpot.global_position
 	isWaiting = false
 	
+	
 func hasArrived() -> void:
 	isWaiting = true
 	await get_tree().create_timer(randf_range(minWaitTime, maxWaitTime)).timeout
@@ -68,6 +69,8 @@ func hasArrived() -> void:
 
 func _physics_process(_delta: float) -> void:
 	#walk(1000, 500, playing_dialog)
+	if DialogManager.showing_dialog && playing_dialog:
+		return
 	if not isWaiting or not navAgent.is_navigation_finished():
 		var nextPoint = navAgent.get_next_path_position()
 		global_position = global_position.move_toward(nextPoint, speed * _delta)
