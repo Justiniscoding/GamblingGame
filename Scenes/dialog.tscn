@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c4n3c3wjjrx45" path="res://Scripts/dialog.gd" id="1_edf0l"]
 [ext_resource type="Texture2D" uid="uid://bb100jjblssc5" path="res://icon.svg" id="1_irs7l"]
 [ext_resource type="Texture2D" uid="uid://dkqqdyans6gj6" path="res://Art/UI With Text Box.png" id="3_87kay"]
+[ext_resource type="FontFile" uid="uid://70oqr2ytd3dr" path="res://Art/main font.png" id="4_u40lh"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_edf0l"]
 load_path = "res://.godot/imported/UI With Text Box.png-d0472f8a27a13fb968323326ca2f74fb.ctex"
@@ -31,11 +32,13 @@ scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_irs7l")
 
 [node name="Dialog" type="Label" parent="." unique_id=650739227]
-offset_left = 61.0
-offset_top = 126.0
-offset_right = 311.0
-offset_bottom = 275.0
-theme_override_font_sizes/font_size = 10
+texture_filter = 1
+offset_left = 67.0
+offset_top = 119.0
+offset_right = 317.0
+offset_bottom = 268.0
+theme_override_fonts/font = ExtResource("4_u40lh")
+theme_override_font_sizes/font_size = 32
 autowrap_mode = 2
 
 [node name="Press Enter" type="Label" parent="." unique_id=504296190]
