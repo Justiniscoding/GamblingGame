@@ -8,14 +8,19 @@
 [ext_resource type="PackedScene" uid="uid://cox7osun7kfym" path="res://Scenes/slot_machine.tscn" id="6_i6g32"]
 [ext_resource type="PackedScene" uid="uid://bqb5sfag2u8sj" path="res://Scenes/npc.tscn" id="7_1l0tm"]
 [ext_resource type="PackedScene" uid="uid://ramudv84eysk" path="res://Scenes/higher_or_lower.tscn" id="8_v158k"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_xs5hf"]
-radius = 39.0
+[ext_resource type="Texture2D" uid="uid://ydou66lqabyj" path="res://Art/Casino Owner For MFG JAM.png" id="9_h4fw4"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_4042a"]
-vertices = PackedVector2Array(-38, -13.84375, 325.64844, -8.1484375, 320.34375, 146, 267.3828, 146, 250.25, 148.14063, 226.28125, 153.67188, 207.14063, 148.21094, 139.03125, 137.72656, -38, 146.42969, 72.78906, 145.95313, 107.703125, 148.85156, 40.609375, 149.96875)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(0, 3, 4), PackedInt32Array(0, 4, 5, 6), PackedInt32Array(0, 6, 7), PackedInt32Array(8, 0, 7, 9), PackedInt32Array(7, 10, 9), PackedInt32Array(8, 9, 11)])
+vertices = PackedVector2Array(217, 76, 261, 76, 325.17188, 151, 267.6875, 151, 117, 132, 117, 88, 139.52344, 142.86719, 251.13281, 153.07031, 206.07031, 153.10938, 330.8203, -13.0703125, 261, 32, -43, -18.921875, 217, 32, 40.773438, 154.99219, -43, 151.21875, 73, 88, 73, 132, 72.89844, 150.96875, 108.34375, 153.92969, 226.14063, 158.82813)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5), PackedInt32Array(6, 4, 3, 7, 8), PackedInt32Array(9, 2, 1, 10), PackedInt32Array(11, 9, 10, 12), PackedInt32Array(13, 14, 11, 15, 16, 17), PackedInt32Array(11, 12, 0, 5, 15), PackedInt32Array(18, 17, 16, 4, 6), PackedInt32Array(8, 7, 19)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(140, 148, 109, 159, 73, 156, 41, 160, -48, 156, -48, -24, 336, -18, 330, 156, 268, 156, 252, 158, 226, 164, 205, 158)])
+agent_radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xs5hf"]
+radius = 21.023796
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4042a"]
+size = Vector2(34, 34)
 
 [node name="Game" type="Node2D" unique_id=1379867042]
 script = ExtResource("1_v158k")
@@ -46,24 +51,59 @@ offset_right = 1154.0
 offset_bottom = 692.0
 color = Color(0, 0, 0, 0.627451)
 
-[node name="Slot Machine1" parent="." unique_id=818452679 instance=ExtResource("5_wowpa")]
-position = Vector2(239, 54)
-machine_scene = ExtResource("6_i6g32")
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=336231994]
+navigation_polygon = SubResource("NavigationPolygon_4042a")
 
-[node name="Sprite2D" type="Sprite2D" parent="Slot Machine1" unique_id=2141180346]
+[node name="Slot Machine3" parent="NavigationRegion2D" unique_id=1443113447 instance=ExtResource("5_wowpa")]
+position = Vector2(95, 110)
+machine_scene = ExtResource("8_v158k")
+text = "Open dice"
+
+[node name="Sprite2D" type="Sprite2D" parent="NavigationRegion2D/Slot Machine3" unique_id=1994646452]
 modulate = Color(0.8829469, 0.23559007, 0.76684505, 1)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_3dryh")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Slot Machine1" unique_id=1982701247]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Slot Machine3" unique_id=569854715]
 shape = SubResource("CircleShape2D_xs5hf")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="NavigationRegion2D/Slot Machine3" unique_id=2022009373]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Slot Machine3/StaticBody2D" unique_id=2082193272]
+shape = SubResource("RectangleShape2D_4042a")
+
+[node name="Slot Machine1" parent="NavigationRegion2D" unique_id=818452679 instance=ExtResource("5_wowpa")]
+position = Vector2(239, 54)
+machine_scene = ExtResource("6_i6g32")
+
+[node name="Sprite2D" type="Sprite2D" parent="NavigationRegion2D/Slot Machine1" unique_id=2141180346]
+modulate = Color(0.8829469, 0.23559007, 0.76684505, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_3dryh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Slot Machine1" unique_id=1982701247]
+shape = SubResource("CircleShape2D_xs5hf")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="NavigationRegion2D/Slot Machine1" unique_id=1776541612]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Slot Machine1/StaticBody2D" unique_id=711544444]
+shape = SubResource("RectangleShape2D_4042a")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1313823226]
+
+[node name="Marker2D" type="Marker2D" parent="Node2D" unique_id=1129382239 groups=["npc_markers"]]
+position = Vector2(95, 80)
+
+[node name="Marker2D2" type="Marker2D" parent="Node2D" unique_id=2061477796 groups=["npc_markers"]]
+position = Vector2(239, 23)
 
 [node name="NPC" parent="." unique_id=957300546 instance=ExtResource("7_1l0tm")]
 
-[node name="Sprite2D" type="Sprite2D" parent="NPC" unique_id=99731866]
-modulate = Color(1, 0.7238116, 0.5856372, 1)
-scale = Vector2(0.35, 0.35)
-texture = ExtResource("3_3dryh")
+[node name="Sprite2D" type="Sprite2D" parent="NPC" unique_id=706682003]
+position = Vector2(-1.1920929e-07, 2.3841858e-07)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("9_h4fw4")
+hframes = 10
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPC" unique_id=1725841079]
 shape = SubResource("CircleShape2D_xs5hf")
@@ -76,22 +116,3 @@ offset_top = -36.0
 offset_right = -1.0
 offset_bottom = -36.0
 metadata/_edit_use_anchors_ = true
-
-[node name="Slot Machine3" parent="." unique_id=1443113447 instance=ExtResource("5_wowpa")]
-position = Vector2(95, 110)
-machine_scene = ExtResource("8_v158k")
-text = "Open dice"
-
-[node name="Sprite2D" type="Sprite2D" parent="Slot Machine3" unique_id=1994646452]
-modulate = Color(0.8829469, 0.23559007, 0.76684505, 1)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("3_3dryh")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Slot Machine3" unique_id=569854715]
-shape = SubResource("CircleShape2D_xs5hf")
-
-[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=336231994]
-navigation_polygon = SubResource("NavigationPolygon_4042a")
-
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1592261410]
-vertices = PackedVector2Array(215, 29, 269, 30, 267, 77, 211, 76)
