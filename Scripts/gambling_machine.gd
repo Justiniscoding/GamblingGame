@@ -9,7 +9,7 @@ func _ready() -> void:
 	interaction_text = text
 	super()
 
-	ui_node = get_parent().get_node("Machine UI")
+	ui_node = get_tree().current_scene.get_node("Machine UI")
 
 func interaction() -> void:
 	var scene

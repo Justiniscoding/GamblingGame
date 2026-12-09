@@ -9,6 +9,8 @@ var line_index = 0
 var char_index = 0
 var showing_text = false
 
+var tween: Tween
+
 func _ready() -> void:
 	set_process(false)
 
@@ -18,16 +20,19 @@ func load_dialog(dialog: Array[String], image: CompressedTexture2D) -> void:
 
 	show()
 	dialog_array = dialog
-	$Sprite2D.texture = image
+	$Outline/Character.texture = image
 	$Dialog.text = ""
 
 	text_timer = 0
 	line_index = 0
 	char_index = 0
 
-	var tween = get_tree().create_tween()
-	tween.tween_property($ColorRect, "position:x", 0.0, 0.5)
-	tween.parallel().tween_property($Sprite2D, "position:y", 149, 0.5)
+	if tween and tween.is_running():
+		tween.kill()
+
+	tween = get_tree().create_tween()
+	tween.tween_property($Background, "position:x", 0.0, 0.5)
+	tween.parallel().tween_property($Outline, "position:y", 0, 0.5)
 
 	tween.play()
 
@@ -50,16 +55,18 @@ func close() -> void:
 	line_index = 0
 	char_index = 0
 
-	var tween = get_tree().create_tween()
+	if tween and tween.is_running():
+		tween.kill()
 
-	tween.tween_property($ColorRect, "position:x", 320, 0.35)
-	tween.parallel().tween_property($Sprite2D, "position:y", 197, 0.35)
+	tween = get_tree().create_tween()
+	tween.tween_property($Background, "position:x", 320, 0.35)
+	tween.parallel().tween_property($Outline, "position:y", 64, 0.35)
 
 	tween.play()
 
 	await tween.finished
 
-	$ColorRect.position.x = -320
+	$Background.position.x = -320
 
 	hide()
 

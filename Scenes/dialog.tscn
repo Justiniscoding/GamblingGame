@@ -2,25 +2,31 @@
 
 [ext_resource type="Script" uid="uid://c4n3c3wjjrx45" path="res://Scripts/dialog.gd" id="1_edf0l"]
 [ext_resource type="Texture2D" uid="uid://bb100jjblssc5" path="res://icon.svg" id="1_irs7l"]
+[ext_resource type="Texture2D" uid="uid://dkqqdyans6gj6" path="res://Art/UI With Text Box.png" id="3_87kay"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_edf0l"]
+load_path = "res://.godot/imported/UI With Text Box.png-d0472f8a27a13fb968323326ca2f74fb.ctex"
 
 [node name="Dialog" type="CanvasLayer" unique_id=637467823]
 layer = 9
 script = ExtResource("1_edf0l")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1859110740]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -319.0
-offset_top = -60.0
-offset_right = -319.0
-grow_horizontal = 2
-grow_vertical = 0
-color = Color(0, 0, 0, 0.4392157)
+[node name="Background" type="Sprite2D" parent="." unique_id=1255203293]
+position = Vector2(-320, 0)
+texture = SubResource("CompressedTexture2D_edf0l")
+centered = false
+vframes = 7
+frame = 4
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=862689853]
-position = Vector2(34, 197)
+[node name="Outline" type="Sprite2D" parent="." unique_id=862689853]
+position = Vector2(0, 64)
+texture = ExtResource("3_87kay")
+centered = false
+vframes = 7
+frame = 5
+
+[node name="Character" type="Sprite2D" parent="Outline" unique_id=490133874]
+position = Vector2(28, 141)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_irs7l")
 

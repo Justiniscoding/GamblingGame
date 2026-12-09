@@ -1,7 +1,25 @@
 extends Interactable
 
 var playing_dialog = false
+var speed = 50
+var minWaitTime = 3
+var maxWaitTime = 6
+var velocity = Vector2.ZERO
+var turnSpeed := 4.0
 
+
+@onready var navAgent = $NavigationAgent2D
+var currentSpot: Node2D
+var isWaiting = false
+
+func _ready() -> void:
+	super()
+
+	navAgent.navigation_finished.connect(hasArrived)
+	navAgent.velocity_computed.connect(onVelocityComputed)
+	await get_tree().physics_frame
+	goToNextMarker()
+	
 func interaction() -> void:
 	DialogManager.load_dialog(["i am an npc", "i do npc things"], load("res://icon.svg"))
 	playing_dialog = true
@@ -9,34 +27,42 @@ func interaction() -> void:
 func exited() -> void:
 	playing_dialog = false
 	
-func walk(targetX, targetY, thisDialog) -> bool:
-	var deltaX = targetX - position.x
-	var deltaY = targetY - position.y
-	var atX
-	var atY
-	if DialogManager.showing_dialog && thisDialog:
-		return false
-	else:
-		if abs(deltaX) <= 2:
-			atX = true
-		else:
-			var directionX = sign(deltaX)
-			position.x += directionX * 0.5
-			atX = false
+func onVelocityComputed(safeVelocity: Vector2) -> void:
+	if velocity.is_zero_approx():
+		return
+	var newPos = global_position + safeVelocity * get_physics_process_delta_time()
+	global_position = NavigationServer2D.map_get_closest_point(navAgent.get_navigation_map(), newPos)
+
+func goToNextMarker() -> void:
+	Global.possibleMarkers.erase(currentSpot)
+	if Global.possibleMarkers.is_empty():
+		await get_tree().create_timer(randf_range(minWaitTime - 2, maxWaitTime - 2)).timeout
+		goToNextMarker()
+		return
+	var lastSpot = currentSpot
+	currentSpot = Global.possibleMarkers.pick_random()
+	if lastSpot != null:
+		Global.possibleMarkers.append(lastSpot)
+	navAgent.target_position = currentSpot.global_position
+	Global.possibleMarkers.erase(currentSpot)
+	isWaiting = false
 	
-		if abs(deltaY) <= 2:
-			atY = true
-		else:
-			var directionY = sign(deltaY)
-			position.y += directionY * 0.5
-			atY = false
 	
-		if atX && atY:
-			return true
-		else:
-			return false
-	
+func hasArrived() -> void:
+	isWaiting = true
+	await get_tree().create_timer(randf_range(minWaitTime, maxWaitTime)).timeout
+	goToNextMarker()
 
 
 func _physics_process(_delta: float) -> void:
-	walk(1000, 500, playing_dialog)
+	if (DialogManager.showing_dialog && playing_dialog) or isWaiting or navAgent.is_navigation_finished():
+		velocity = Vector2.ZERO
+		navAgent.velocity = Vector2.ZERO
+		return
+	var nextPoint = navAgent.get_next_path_position()
+	var desired = global_position.direction_to(nextPoint) * speed
+	velocity = velocity.lerp(desired, turnSpeed * _delta)
+	navAgent.velocity = velocity  
+	#if not isWaiting or not navAgent.is_navigation_finished():
+		#var nextPoint = navAgent.get_next_path_position()
+		#global_position = global_position.move_toward(nextPoint, speed * _delta)

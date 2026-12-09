@@ -46,13 +46,16 @@ func _ready() -> void:
 
 	label.position -= label.size / 2.0
 
-	body_entered.connect(func (_body):
-		if not Global.can_interact:
+	body_entered.connect(func (body):
+		if not Global.can_interact or not body is CharacterBody2D:
 			return
 		show_interaction())
 
 
-	body_exited.connect(func (_body):
+	body_exited.connect(func (body):
+		if not body is CharacterBody2D:
+			return
+
 		if DialogManager.showing_dialog:
 			DialogManager.close_dialog()
 
@@ -60,7 +63,7 @@ func _ready() -> void:
 		exited()
 		set_process(false)
 
-		if text_tween.is_running():
+		if text_tween and text_tween.is_running():
 			text_tween.kill()
 
 		text_tween = get_tree().create_tween()
@@ -72,7 +75,9 @@ func _ready() -> void:
 	
 	Global.interaction_ended.connect(func ():
 		if has_overlapping_bodies() and Global.can_interact:
-			show_interaction())
+			for body in get_overlapping_bodies():
+				if body is CharacterBody2D:
+					show_interaction())
 
 func interaction() -> void:
 	pass
