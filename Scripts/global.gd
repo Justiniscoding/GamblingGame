@@ -6,6 +6,13 @@ signal money_changed
 var can_interact = true
 
 var money = 500
+var possibleMarkers
+
+func _ready() -> void:
+	possibleMarkers = get_tree().get_nodes_in_group("npc_markers")
+
+#func _process(delta: float) -> void:
+	#possibleMarkers = get_tree().get_nodes_in_group("npc_markers")
 
 func change_money(gain: int) -> void:
 	money += gain

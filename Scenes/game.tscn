@@ -74,6 +74,24 @@ position = Vector2(95, 80)
 [node name="Marker2D2" type="Marker2D" parent="Node2D" unique_id=2061477796 groups=["npc_markers"]]
 position = Vector2(239, 23)
 
+[node name="Marker2D3" type="Marker2D" parent="Node2D" unique_id=2065902860 groups=["npc_markers"]]
+position = Vector2(237, 88)
+
+[node name="Marker2D4" type="Marker2D" parent="Node2D" unique_id=1720081283 groups=["npc_markers"]]
+position = Vector2(194, 126)
+
+[node name="Marker2D5" type="Marker2D" parent="Node2D" unique_id=1032698781 groups=["npc_markers"]]
+position = Vector2(275, 122)
+
+[node name="Marker2D6" type="Marker2D" parent="Node2D" unique_id=1584878479 groups=["npc_markers"]]
+position = Vector2(120, 40)
+
+[node name="Marker2D7" type="Marker2D" parent="Node2D" unique_id=942140429 groups=["npc_markers"]]
+position = Vector2(22, 69)
+
+[node name="Marker2D8" type="Marker2D" parent="Node2D" unique_id=1488220981 groups=["npc_markers"]]
+position = Vector2(63, 40)
+
 [node name="Slot Machine1" parent="." unique_id=818452679 instance=ExtResource("5_wowpa")]
 position = Vector2(239, 54)
 machine_scene = ExtResource("6_i6g32")
@@ -85,6 +103,9 @@ texture = ExtResource("3_3dryh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Slot Machine1" unique_id=1982701247]
 shape = SubResource("CircleShape2D_xs5hf")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="Slot Machine1" unique_id=707209039]
+vertices = PackedVector2Array(-18, -19, 17, -19, 17, 16, -19, 16)
 
 [node name="Slot Machine3" parent="." unique_id=1443113447 instance=ExtResource("5_wowpa")]
 position = Vector2(95, 110)
@@ -99,6 +120,9 @@ texture = ExtResource("3_3dryh")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Slot Machine3" unique_id=569854715]
 shape = SubResource("CircleShape2D_xs5hf")
 
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="Slot Machine3" unique_id=1326148988]
+vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
+
 [node name="NPC" parent="." unique_id=957300546 instance=ExtResource("7_1l0tm")]
 
 [node name="Sprite2D" type="Sprite2D" parent="NPC" unique_id=706682003]
@@ -111,6 +135,46 @@ hframes = 10
 shape = SubResource("CircleShape2D_xs5hf")
 
 [node name="Control" type="Control" parent="NPC" unique_id=826778730]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1.0
+offset_top = -36.0
+offset_right = -1.0
+offset_bottom = -36.0
+metadata/_edit_use_anchors_ = true
+
+[node name="NPC2" parent="." unique_id=723051041 instance=ExtResource("7_1l0tm")]
+
+[node name="Sprite2D" type="Sprite2D" parent="NPC2" unique_id=2093847720]
+position = Vector2(-1.1920929e-07, 2.3841858e-07)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("9_h4fw4")
+hframes = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC2" unique_id=1187579781]
+shape = SubResource("CircleShape2D_xs5hf")
+
+[node name="Control" type="Control" parent="NPC2" unique_id=1512551022]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1.0
+offset_top = -36.0
+offset_right = -1.0
+offset_bottom = -36.0
+metadata/_edit_use_anchors_ = true
+
+[node name="NPC3" parent="." unique_id=1265272976 instance=ExtResource("7_1l0tm")]
+
+[node name="Sprite2D" type="Sprite2D" parent="NPC3" unique_id=178518566]
+position = Vector2(-1.1920929e-07, 2.3841858e-07)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("9_h4fw4")
+hframes = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC3" unique_id=893160181]
+shape = SubResource("CircleShape2D_xs5hf")
+
+[node name="Control" type="Control" parent="NPC3" unique_id=693010338]
 layout_mode = 3
 anchors_preset = 0
 offset_left = -1.0

@@ -17,3 +17,6 @@ shape = SubResource("RectangleShape2D_xs5hf")
 texture = ExtResource("2_cvnsp")
 hframes = 10
 frame = 3
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1982759710]
+vertices = PackedVector2Array(-7, -3, 7, -3, 7, 15, -7, 15)
