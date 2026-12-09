@@ -10,12 +10,12 @@ var currentSpot: Node2D
 var isWaiting = false
 
 func _ready() -> void:
+	super()
+
 	navAgent.navigation_finished.connect(hasArrived)
 	await get_tree().physics_frame
 	goToNextMarker()
 	
-	
-
 func interaction() -> void:
 	DialogManager.load_dialog(["i am an npc", "i do npc things"], load("res://icon.svg"))
 	playing_dialog = true
