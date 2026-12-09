@@ -36,7 +36,7 @@ func onVelocityComputed(safeVelocity: Vector2) -> void:
 func goToNextMarker() -> void:
 	Global.possibleMarkers.erase(currentSpot)
 	if Global.possibleMarkers.is_empty():
-		await get_tree().create_timer(1).timeout
+		await get_tree().create_timer(randf_range(minWaitTime - 2, maxWaitTime - 2)).timeout
 		goToNextMarker()
 		return
 	var lastSpot = currentSpot
