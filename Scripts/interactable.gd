@@ -22,6 +22,19 @@ func show_interaction() -> void:
 	set_process(true)
 	entered()
 
+func hide_interaction() -> void:
+	set_process(false)
+
+	if text_tween and text_tween.is_running():
+		text_tween.kill()
+
+	text_tween = get_tree().create_tween()
+
+	text_tween.tween_property(label, "modulate:a", 0.0, 0.35)
+	text_tween.tween_property(label, "visible", false, 0.0)
+
+	text_tween.play()
+
 func _ready() -> void:
 	set_process(false)
 
@@ -56,22 +69,9 @@ func _ready() -> void:
 		if not body is CharacterBody2D:
 			return
 
-		if DialogManager.showing_dialog:
-			DialogManager.close_dialog()
-
 		Global.set_interaction(true)
 		exited()
-		set_process(false)
-
-		if text_tween and text_tween.is_running():
-			text_tween.kill()
-
-		text_tween = get_tree().create_tween()
-
-		text_tween.tween_property(label, "modulate:a", 0.0, 0.35)
-		text_tween.tween_property(label, "visible", false, 0.0)
-
-		text_tween.play())
+		hide_interaction())
 	
 	Global.interaction_ended.connect(func ():
 		if has_overlapping_bodies() and Global.can_interact:
@@ -91,3 +91,4 @@ func exited() -> void:
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		interaction()
+		hide_interaction()

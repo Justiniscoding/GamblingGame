@@ -25,6 +25,9 @@ func interaction() -> void:
 	playing_dialog = true
 
 func exited() -> void:
+	if playing_dialog and DialogManager.showing_dialog:
+		DialogManager.close_dialog()
+
 	playing_dialog = false
 	
 func onVelocityComputed(safeVelocity: Vector2) -> void:
