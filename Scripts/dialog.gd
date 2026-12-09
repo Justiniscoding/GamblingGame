@@ -9,6 +9,8 @@ var line_index = 0
 var char_index = 0
 var showing_text = false
 
+var tween: Tween
+
 func _ready() -> void:
 	set_process(false)
 
@@ -25,7 +27,10 @@ func load_dialog(dialog: Array[String], image: CompressedTexture2D) -> void:
 	line_index = 0
 	char_index = 0
 
-	var tween = get_tree().create_tween()
+	if tween and tween.is_running():
+		tween.kill()
+
+	tween = get_tree().create_tween()
 	tween.tween_property($Background, "position:x", 0.0, 0.5)
 	tween.parallel().tween_property($Outline, "position:y", 0, 0.5)
 
@@ -50,8 +55,10 @@ func close() -> void:
 	line_index = 0
 	char_index = 0
 
-	var tween = get_tree().create_tween()
+	if tween and tween.is_running():
+		tween.kill()
 
+	tween = get_tree().create_tween()
 	tween.tween_property($Background, "position:x", 320, 0.35)
 	tween.parallel().tween_property($Outline, "position:y", 64, 0.35)
 

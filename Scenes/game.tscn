@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://pajxdpp345i1" path="res://Scenes/dialog.tscn" id="1_3dryh"]
 [ext_resource type="PackedScene" uid="uid://b06ajiiaxrkr4" path="res://Scenes/player.tscn" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://b4u374e004rv2" path="res://Scripts/game.gd" id="1_v158k"]
+[ext_resource type="Texture2D" uid="uid://dkqqdyans6gj6" path="res://Art/UI With Text Box.png" id="2_ldgsr"]
 [ext_resource type="Texture2D" uid="uid://bb100jjblssc5" path="res://icon.svg" id="3_3dryh"]
+[ext_resource type="FontFile" uid="uid://degd1lxlosbfg" path="res://Art/money font.png" id="3_o5yvi"]
 [ext_resource type="PackedScene" uid="uid://i271xi6dyswx" path="res://Scenes/gambling_machine.tscn" id="5_wowpa"]
 [ext_resource type="PackedScene" uid="uid://cox7osun7kfym" path="res://Scenes/slot_machine.tscn" id="6_i6g32"]
 [ext_resource type="PackedScene" uid="uid://bqb5sfag2u8sj" path="res://Scenes/npc.tscn" id="7_1l0tm"]
@@ -28,11 +30,25 @@ script = ExtResource("1_v158k")
 [node name="UI" type="CanvasLayer" parent="." unique_id=1124689391]
 layer = 5
 
-[node name="Label" type="Label" parent="UI" unique_id=1257773092]
-offset_right = 40.0
-offset_bottom = 23.0
-theme_override_font_sizes/font_size = 20
+[node name="Top Bar" type="Sprite2D" parent="UI" unique_id=651920968]
+texture = ExtResource("2_ldgsr")
+centered = false
+vframes = 7
+
+[node name="Pause and Heat" type="Sprite2D" parent="UI" unique_id=910532811]
+texture = ExtResource("2_ldgsr")
+centered = false
+vframes = 7
+frame = 1
+
+[node name="Label" type="Label" parent="UI" unique_id=93236408]
+offset_left = 196.0
+offset_top = 2.0
+offset_right = 320.0
+offset_bottom = 25.0
+theme_override_fonts/font = ExtResource("3_o5yvi")
 text = "$500"
+horizontal_alignment = 2
 
 [node name="Player" parent="." unique_id=988398546 instance=ExtResource("1_ebmjs")]
 position = Vector2(180, 77)
@@ -43,7 +59,7 @@ position = Vector2(180, 77)
 visible = false
 
 [node name="Machine UI" type="CanvasLayer" parent="." unique_id=519472404]
-layer = 10
+layer = 4
 visible = false
 
 [node name="ColorRect" type="ColorRect" parent="Machine UI" unique_id=251378991]
@@ -52,6 +68,7 @@ offset_bottom = 692.0
 color = Color(0, 0, 0, 0.627451)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=336231994]
+position = Vector2(0, -5)
 navigation_polygon = SubResource("NavigationPolygon_4042a")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="NavigationRegion2D" unique_id=2022009373]
@@ -66,18 +83,18 @@ position = Vector2(144, -56)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D/StaticBody2D" unique_id=711544444]
 shape = SubResource("RectangleShape2D_4042a")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=1313823226]
+[node name="Waypoints" type="Node2D" parent="." unique_id=1313823226]
 
-[node name="Marker2D" type="Marker2D" parent="Node2D" unique_id=1129382239 groups=["npc_markers"]]
+[node name="Marker2D" type="Marker2D" parent="Waypoints" unique_id=1129382239 groups=["npc_markers"]]
 position = Vector2(95, 80)
 
-[node name="Marker2D2" type="Marker2D" parent="Node2D" unique_id=2061477796 groups=["npc_markers"]]
+[node name="Marker2D2" type="Marker2D" parent="Waypoints" unique_id=2061477796 groups=["npc_markers"]]
 position = Vector2(239, 23)
 
-[node name="Marker2D3" type="Marker2D" parent="Node2D" unique_id=2065902860 groups=["npc_markers"]]
+[node name="Marker2D3" type="Marker2D" parent="Waypoints" unique_id=2065902860 groups=["npc_markers"]]
 position = Vector2(237, 88)
 
-[node name="Marker2D4" type="Marker2D" parent="Node2D" unique_id=1720081283 groups=["npc_markers"]]
+[node name="Marker2D4" type="Marker2D" parent="Waypoints" unique_id=1720081283 groups=["npc_markers"]]
 position = Vector2(194, 126)
 
 [node name="Slot Machine1" parent="." unique_id=818452679 instance=ExtResource("5_wowpa")]
