@@ -41,7 +41,8 @@ func goToNextMarker() -> void:
 		return
 	var lastSpot = currentSpot
 	currentSpot = Global.possibleMarkers.pick_random()
-	Global.possibleMarkers.append(lastSpot)
+	if lastSpot != null:
+		Global.possibleMarkers.append(lastSpot)
 	navAgent.target_position = currentSpot.global_position
 	Global.possibleMarkers.erase(currentSpot)
 	isWaiting = false
