@@ -7,9 +7,15 @@
 [ext_resource type="PackedScene" uid="uid://i271xi6dyswx" path="res://Scenes/gambling_machine.tscn" id="5_wowpa"]
 [ext_resource type="PackedScene" uid="uid://cox7osun7kfym" path="res://Scenes/slot_machine.tscn" id="6_i6g32"]
 [ext_resource type="PackedScene" uid="uid://bqb5sfag2u8sj" path="res://Scenes/npc.tscn" id="7_1l0tm"]
+[ext_resource type="PackedScene" uid="uid://ramudv84eysk" path="res://Scenes/higher_or_lower.tscn" id="8_v158k"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xs5hf"]
 radius = 39.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_4042a"]
+vertices = PackedVector2Array(-38, -13.84375, 325.64844, -8.1484375, 320.34375, 146, 267.3828, 146, 250.25, 148.14063, 226.28125, 153.67188, 207.14063, 148.21094, 139.03125, 137.72656, -38, 146.42969, 72.78906, 145.95313, 107.703125, 148.85156, 40.609375, 149.96875)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(0, 3, 4), PackedInt32Array(0, 4, 5, 6), PackedInt32Array(0, 6, 7), PackedInt32Array(8, 0, 7, 9), PackedInt32Array(7, 10, 9), PackedInt32Array(8, 9, 11)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(140, 148, 109, 159, 73, 156, 41, 160, -48, 156, -48, -24, 336, -18, 330, 156, 268, 156, 252, 158, 226, 164, 205, 158)])
 
 [node name="Game" type="Node2D" unique_id=1379867042]
 script = ExtResource("1_v158k")
@@ -56,6 +62,7 @@ shape = SubResource("CircleShape2D_xs5hf")
 
 [node name="Sprite2D" type="Sprite2D" parent="NPC" unique_id=99731866]
 modulate = Color(1, 0.7238116, 0.5856372, 1)
+scale = Vector2(0.35, 0.35)
 texture = ExtResource("3_3dryh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPC" unique_id=1725841079]
@@ -65,13 +72,14 @@ shape = SubResource("CircleShape2D_xs5hf")
 layout_mode = 3
 anchors_preset = 0
 offset_left = -1.0
-offset_top = -107.0
+offset_top = -36.0
 offset_right = -1.0
-offset_bottom = -107.0
+offset_bottom = -36.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Slot Machine3" parent="." unique_id=1443113447 instance=ExtResource("5_wowpa")]
 position = Vector2(95, 110)
+machine_scene = ExtResource("8_v158k")
 text = "Open dice"
 
 [node name="Sprite2D" type="Sprite2D" parent="Slot Machine3" unique_id=1994646452]
@@ -81,3 +89,9 @@ texture = ExtResource("3_3dryh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Slot Machine3" unique_id=569854715]
 shape = SubResource("CircleShape2D_xs5hf")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=336231994]
+navigation_polygon = SubResource("NavigationPolygon_4042a")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1592261410]
+vertices = PackedVector2Array(215, 29, 269, 30, 267, 77, 211, 76)

@@ -5,12 +5,20 @@ var label: Label
 
 var interaction_text = "Press E to interact"
 
-func show_interaction() -> void:
-	label.show()
+var text_tween: Tween
 
+func show_interaction() -> void:
 	Global.set_interaction(false)
 
-	Global.quick_tween(label, "modulate:a", 1.0, 0.15)
+	label.show()
+
+	if text_tween and text_tween.is_running():
+		text_tween.kill()
+
+	text_tween = get_tree().create_tween()
+
+	text_tween.tween_property(label, "modulate:a", 1.0, 0.15)
+
 	set_process(true)
 	entered()
 
@@ -52,8 +60,15 @@ func _ready() -> void:
 		exited()
 		set_process(false)
 
-		await Global.quick_tween(label, 'modulate:a', 0.0, 0.35).finished
-		label.hide())
+		if text_tween.is_running():
+			text_tween.kill()
+
+		text_tween = get_tree().create_tween()
+
+		text_tween.tween_property(label, "modulate:a", 0.0, 0.35)
+		text_tween.tween_property(label, "visible", false, 0.0)
+
+		text_tween.play())
 	
 	Global.interaction_ended.connect(func ():
 		if has_overlapping_bodies() and Global.can_interact:

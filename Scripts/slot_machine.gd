@@ -30,7 +30,7 @@ func _process(delta: float) -> void:
 			Global.change_money(-10)
 
 			for i in range($Slots.get_child_count()):
-				$Slots.get_child(i).get_child(0).start(200 * (i + 1))
+				$Slots.get_child(i).get_child(0).start(200 + 150 * i)
 
 			is_spinning = true
 	

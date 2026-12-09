@@ -16,4 +16,4 @@ shape = SubResource("RectangleShape2D_xs5hf")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1184085038]
 texture = ExtResource("2_cvnsp")
 hframes = 10
-frame = 2
+frame = 3
