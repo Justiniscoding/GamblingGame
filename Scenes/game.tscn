@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://i271xi6dyswx" path="res://Scenes/gambling_machine.tscn" id="5_wowpa"]
 [ext_resource type="PackedScene" uid="uid://cox7osun7kfym" path="res://Scenes/slot_machine.tscn" id="6_i6g32"]
 [ext_resource type="PackedScene" uid="uid://bqb5sfag2u8sj" path="res://Scenes/npc.tscn" id="7_1l0tm"]
+[ext_resource type="PackedScene" uid="uid://ramudv84eysk" path="res://Scenes/higher_or_lower.tscn" id="8_v158k"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xs5hf"]
 radius = 39.0
@@ -78,6 +79,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Slot Machine3" parent="." unique_id=1443113447 instance=ExtResource("5_wowpa")]
 position = Vector2(95, 110)
+machine_scene = ExtResource("8_v158k")
 text = "Open dice"
 
 [node name="Sprite2D" type="Sprite2D" parent="Slot Machine3" unique_id=1994646452]

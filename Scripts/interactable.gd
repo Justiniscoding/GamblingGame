@@ -5,9 +5,9 @@ var label: Label
 
 var interaction_text = "Press E to interact"
 
-func show_interaction() -> void:
-	label.show()
+var text_tween: Tween
 
+func show_interaction() -> void:
 	Global.set_interaction(false)
 
 	Global.quick_tween(label, "modulate:a", 1.0, 0.15)
@@ -28,6 +28,8 @@ func _ready() -> void:
 	label.add_theme_font_size_override("font_size", 8)
 
 	label.modulate.a = 0
+
+	text_tween = get_tree().create_tween()
 
 	var marker = get_node_or_null("Control")
 
@@ -52,7 +54,14 @@ func _ready() -> void:
 		exited()
 		set_process(false)
 
-		await Global.quick_tween(label, 'modulate:a', 0.0, 0.35).finished
+		if text_tween.is_running():
+			text_tween.kill()
+		text_tween = get_tree().create_tween()
+		text_tween.tween_property(label, "modulate:a", 0.0, 0.35)
+		text_tween.tween_property(label, "visible", false, 0.0)
+
+		text_tween.play()
+
 		label.hide())
 	
 	Global.interaction_ended.connect(func ():
