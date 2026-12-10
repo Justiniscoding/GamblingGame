@@ -70,6 +70,7 @@ func _ready() -> void:
 			return
 
 		Global.set_interaction(true)
+		exited_interaction()
 		exited()
 		hide_interaction())
 	
@@ -86,6 +87,9 @@ func entered() -> void:
 	pass
 
 func exited() -> void:
+	pass
+
+func exited_interaction() -> void:
 	pass
 
 func _process(_delta: float) -> void:
