@@ -84,6 +84,12 @@ func move_to(target: Vector2, rot: float) -> void:
 	target_rotation = rot
 	set_process(true)
 
+func rotateCard(rotate) -> void:
+	target_position = Vector2(83, 68)
+	target_rotation = rotate
+	set_process(true)
+
+
 func _process(delta: float) -> void:
 	position = position.move_toward(target_position, MOVE_SPEED * delta)
 	rotation_degrees = move_toward(rotation_degrees, target_rotation, MOVE_SPEED * delta)

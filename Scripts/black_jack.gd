@@ -41,8 +41,8 @@ func initDeck() -> void:
 			card.suit = j
 			card.face_down = true
 
-			card.position.x = 40
-			card.position.y = 65
+			card.position.x = 122
+			card.position.y = 76
 
 			cards.push_back(card)
 			deck.push_back(card)
@@ -54,13 +54,11 @@ func _ready() -> void:
 	set_physics_process(false)
 	await initialDeal()
 	set_physics_process(true)
-	print("your hand", yourHand)
 
 
 func _physics_process(delta: float) -> void:
-
 	if !gameIsOver:
-		if currentTurn != 4:
+		if currentTurn != 2:
 			var playerTurnNum
 			var stand = false
 			if currentTurn == 1:
@@ -69,42 +67,44 @@ func _physics_process(delta: float) -> void:
 					var playerHandValue = getValueOfHand(player1Hand)
 					if playerHandValue <= 17:
 						deal(1)
+						return
 					else:
 						player1Score = getValueOfHand(player1Hand)
-						stand = true
-						currentTurn += 1
-			if currentTurn == 2:
-				stand = false
-				while not stand:
-					var playerHandValue = getValueOfHand(player2Hand)
-					if playerHandValue <= 17:
-						deal(2)
-					else:
-						player2Score = getValueOfHand(player1Hand)
 						stand = true
 						currentTurn += 1
 			if currentTurn == 3:
 				stand = false
 				while not stand:
+					var playerHandValue = getValueOfHand(player2Hand)
+					if playerHandValue <= 17:
+						deal(2)
+						return
+					else:
+						player2Score = getValueOfHand(player1Hand)
+						stand = true
+						currentTurn += 1
+			if currentTurn == 4:
+				if player3Hand[0].face_down:
+					player3Hand[0].flip()
+				stand = false
+				while not stand:
 					var playerHandValue = getValueOfHand(player3Hand)
 					if playerHandValue <= 17:
 						deal(3)
+						return
 					else:
 						player3Score = getValueOfHand(player3Hand)
 						stand = true
 						currentTurn += 1
+						gameIsOver = true
 		else:
 			if Input.is_action_just_pressed("ui_left"):
 				deal(4)
-				print("your hand", yourHand)
 			if Input.is_action_just_pressed("ui_right"):
-				gameIsOver = true
 				yourScore = getValueOfHand(yourHand)
-				print("your hand", yourHand)
-				print(yourScore)
-				print(player1Hand)
-				print(player1Score)
-				
+				currentTurn += 1
+	else:
+		gameOver()			
 	
 func initialDeal() -> void:
 	for i in 2:	
@@ -117,17 +117,34 @@ func initialDeal() -> void:
 		await get_tree().create_timer(0.5).timeout
 		player1Card.z_index = 700 + i
 	for i in 2:	
+		var yourCard = deck.pick_random()
+		yourHand.append(yourCard)
+		deck.erase(yourCard)
+		yourCard.z_index = 999
+		yourCard.move_to(Vector2(160 + (8 * i),129 + (0 * i)), 0)
+		yourCard.flip()
+		await get_tree().create_timer(0.5).timeout
+		yourCard.z_index = 700 + i
+	for i in 2:	
 		var player2Card = deck.pick_random()
 		player2Hand.append(player2Card)
 		deck.erase(player2Card)
+		player2Card.z_index = 999
+		player2Card.move_to(Vector2(265 + (0 * i),119 - (13 * i)), -45)
+		player2Card.flip()
+		await get_tree().create_timer(0.5).timeout
+		player2Card.z_index = 700 + i
 	for i in 2:	
 		var player3Card = deck.pick_random()
 		player3Hand.append(player3Card)
 		deck.erase(player3Card)
-	for i in 2:	
-		var yourCard = deck.pick_random()
-		yourHand.append(yourCard)
-		deck.erase(yourCard)
+		player3Card.z_index = 999
+		player3Card.move_to(Vector2(160 + (8 * i),62 - (0 * i)), 0)
+		if i != 0:
+			player3Card.flip()
+		await get_tree().create_timer(0.5).timeout
+		player3Card.z_index = 700 + i
+	
 
 func getValueOfHand(hand: Array) -> int:
 	var handValue = 0
@@ -159,33 +176,50 @@ func deal(playerNum) -> void:
 	deck.erase(cardToDeal)
 	#await get_tree().create_timer(0.5).timeout
 	if playerNum == 1:
+		await get_tree().create_timer(randf_range(1, 2)).timeout
 		player1Hand.append(cardToDeal)
 		cardToDeal.z_index = 999
-		cardToDeal.move_to(Vector2(57 + (8 * (player1Hand.size() - 1)),121 + (3 * (player1Hand.size() -1 ))), 45)
+		cardToDeal.move_to(Vector2(57 + (8 * (player1Hand.size() - 1)),121 + (3 * (player1Hand.size() -1))), 45)
 		cardToDeal.flip()
 		await cardToDeal.move_finished
 		cardToDeal.z_index = 750 + player1Hand.size()
-
 	if playerNum == 2:
+		await get_tree().create_timer(randf_range(1, 2)).timeout
 		player2Hand.append(cardToDeal)
+		cardToDeal.z_index = 999
+		cardToDeal.move_to(Vector2(Vector2(265 + (0 * (player2Hand.size() -1)),119 - (13 * (player2Hand.size()-1)))), -45)
+		cardToDeal.flip()
+		await cardToDeal.move_finished
+		cardToDeal.z_index = 750 + player2Hand.size()
 	if playerNum == 3:
+		await get_tree().create_timer(randf_range(1, 2)).timeout
 		player3Hand.append(cardToDeal)
+		cardToDeal.z_index = 999
+		cardToDeal.move_to(Vector2(Vector2(160 + (8 * (player3Hand.size() -1)),62 - (0 * (player3Hand.size()-1)))), 0)
+		cardToDeal.flip()
+		await cardToDeal.move_finished
+		cardToDeal.z_index = 750 + player3Hand.size()
 	if playerNum == 4:
 		yourHand.append(cardToDeal)
+		cardToDeal.z_index = 999
+		cardToDeal.move_to(Vector2(Vector2(160 + (8 * (yourHand.size() -1)),129 - (0 * (yourHand.size() -1)))), 0)
+		cardToDeal.flip()
+		await cardToDeal.move_finished
+		cardToDeal.z_index = 750 + yourHand.size()
+
 	
 	set_physics_process(true)
 		
 	
-func move_from_deck(pos: Vector2, rot: float) -> Node:
-	var rand_card = deck.pick_random()
-	rand_card.z_index = 999
-	rand_card.move_to(pos, rot)
-
-	deck.erase(rand_card)
-
-	return rand_card
-
-	
-
+func gameOver() -> void:
+	set_physics_process(false)
+	if getValueOfHand(yourHand) > 21:
+		$Label.text = "Bust! You Lose"
+	elif getValueOfHand(yourHand) > getValueOfHand(player3Hand):
+		$Label.text = "you win"
+	elif getValueOfHand(yourHand) == getValueOfHand(player3Hand):
+		$Label.text = "push"
+	else:
+		$Label.text = "you lose"
 	
 		

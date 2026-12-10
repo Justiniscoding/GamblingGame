@@ -4,6 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://b3ln28834ymw7" path="res://Art/CARD TABLE.png" id="2_33dal"]
 [ext_resource type="PackedScene" uid="uid://dmk0y0k1m2fr7" path="res://Scenes/card.tscn" id="3_nu2ws"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_1phco"]
+font_size = 9
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
 [node name="BlackJack" type="Node2D" unique_id=2115417448]
 script = ExtResource("1_81vyr")
 
@@ -19,16 +24,16 @@ vframes = 3
 frame = 2
 
 [node name="Label" type="Label" parent="." unique_id=1488076895]
-offset_left = 71.0
-offset_top = 2.0
-offset_right = 272.0
-offset_bottom = 25.0
+offset_left = 105.0
+offset_top = 7.0
+offset_right = 221.0
+offset_bottom = 30.0
 text = "Left To Hit, Right To Stand"
+label_settings = SubResource("LabelSettings_1phco")
 
 [node name="Card" parent="." unique_id=508561028 instance=ExtResource("3_nu2ws")]
-position = Vector2(-79.00001, 129)
-rotation = 0.7853982
+position = Vector2(122, 76)
 
 [node name="Card2" parent="." unique_id=848497703 instance=ExtResource("3_nu2ws")]
-position = Vector2(-73.99999, 146)
-rotation = 0.7853982
+position = Vector2(177, -136)
+rotation = 3.1415927
