@@ -19,4 +19,6 @@ vframes = 3
 frame = 1
 
 [node name="Card" parent="." unique_id=508561028 instance=ExtResource("3_qmpik")]
-position = Vector2(160, 131)
+visible = false
+position = Vector2(263.00003, 122.99999)
+rotation = -0.7853982

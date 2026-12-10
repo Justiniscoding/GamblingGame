@@ -11,7 +11,9 @@ enum CardSuit {
 @export var suit := CardSuit.CLUBS
 @export var face_down := false
 
-const MOVE_SPEED = 150
+const MOVE_SPEED = 250
+
+signal move_finished
 
 var target_position: Vector2
 var target_rotation: float
@@ -50,4 +52,5 @@ func _process(delta: float) -> void:
 	rotation_degrees = move_toward(rotation_degrees, target_rotation, MOVE_SPEED * delta)
 
 	if position.is_equal_approx(target_position):
+		move_finished.emit()
 		set_process(false)
