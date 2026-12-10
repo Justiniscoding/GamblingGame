@@ -1,5 +1,9 @@
 extends Node2D
 
+const card_scene = preload("res://Scenes/card.tscn")
+const card_script = preload("res://Scripts/card.gd")
+
+
 var cards: Array
 var numOfHearts
 var numOfSpades
@@ -25,24 +29,46 @@ var yourScore
 var gameIsOver = false
 var currentTurn = 1
 
+var deck: Array
+
 func initDeck() -> void:
 	for i in 52:
 		var currentCardNum = i + 1
+		var j
 		if currentCardNum <= 13:
 			currentSuite = "Hearts"
 			numToSubtract = 0
+			j = 1
 		elif currentCardNum <= 26:
 			currentSuite = "Spades"
 			numToSubtract = 13
+			j =3
 		elif currentCardNum <= 39:
 			currentSuite = "Diamonds"
 			numToSubtract = 26
+			j = 0
 		elif currentCardNum <= 52:
 			currentSuite = "Clubs"
 			numToSubtract = 39
+			j = 2
 
 			
 		var cardMinus = currentCardNum - numToSubtract
+		
+		var card = card_scene.instantiate()
+
+		card.card_number = cardMinus
+
+		card.suit = j
+		card.face_down = true
+
+		card.position.x = 40
+		card.position.y = 65
+
+		#cards.push_back(card)
+		deck.push_back(card)
+
+		add_child(card)
 		if cardMinus == 1:
 			cardToAdd = "Ace of " + currentSuite
 		elif cardMinus <= 10:
@@ -166,6 +192,7 @@ func deal(playerNum) -> void:
 	
 	if playerNum == 1:
 		player1Hand.append(cardToDeal)
+		
 	if playerNum == 2:
 		player2Hand.append(cardToDeal)
 	if playerNum == 3:

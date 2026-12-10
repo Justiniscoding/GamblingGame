@@ -1,16 +1,22 @@
 [gd_scene format=3 uid="uid://2dcyfbjwj4nh"]
 
 [ext_resource type="Script" uid="uid://hq8vogyyngu8" path="res://Scripts/black_jack.gd" id="1_81vyr"]
+[ext_resource type="Texture2D" uid="uid://b3ln28834ymw7" path="res://Art/CARD TABLE.png" id="2_33dal"]
 
 [node name="BlackJack" type="Node2D" unique_id=2115417448]
 script = ExtResource("1_81vyr")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=966287249]
-position = Vector2(134, 70)
+[node name="CardTable" type="Sprite2D" parent="." unique_id=627273385]
+position = Vector2(164, 267)
+texture = ExtResource("2_33dal")
+
+[node name="CardTable2" type="Sprite2D" parent="." unique_id=1924077299]
+position = Vector2(165, -93)
+texture = ExtResource("2_33dal")
 
 [node name="Label" type="Label" parent="." unique_id=1488076895]
-offset_left = 38.0
-offset_top = 51.0
-offset_right = 239.0
-offset_bottom = 74.0
+offset_left = 71.0
+offset_top = 36.0
+offset_right = 272.0
+offset_bottom = 59.0
 text = "Left To Hit, Right To Stand"
