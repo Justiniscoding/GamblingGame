@@ -5,8 +5,9 @@ const card_script = preload("res://Scripts/card.gd")
 
 var cards: Array[Node]
 var deck: Array[Node]
+var board: Array[Node]
 
-var card_positions := [
+const card_hand_positions := [
 	Vector2(57, 123),
 	Vector2(160, 131),
 	Vector2(246, 129),
@@ -15,7 +16,7 @@ var card_positions := [
 	Vector2(263, 123)
 ]
 
-var card_rotations := [
+const card_hand_rotations := [
 	45, 
 	0,
 	-45,
@@ -24,22 +25,70 @@ var card_rotations := [
 	-45
 ]
 
+const discard_position := Vector2(40, -32)
+
+func move_from_deck(pos: Vector2, rot: float) -> Node:
+	var rand_card = deck.pick_random()
+	rand_card.z_index = 999
+	rand_card.move_to(pos, rot)
+
+	deck.erase(rand_card)
+
+	return rand_card
+
 func deal() -> void:
 	for i in 6:
-		var rand_card = deck.pick_random()
-		rand_card.z_index = 999
-		rand_card.move_to(card_positions[i], card_rotations[i])
+		var card = move_from_deck(card_hand_positions[i], card_hand_rotations[i])
 
-		deck.erase(rand_card)
+		await card.move_finished
 
-		# if i == 1 or i == 4:
-		# 	get_tree().create_timer(0.3).timeout.connect(func():
-		# 		rand_card.flip())
-
-		await rand_card.move_finished
 		if i == 1 or i == 4:
-			rand_card.flip()
-		rand_card.z_index = i + 1
+			card.flip()
+		card.z_index = i + 1
+
+func flop() -> void:
+	await move_from_deck(discard_position, 0).move_finished
+
+	for i in 3:
+		var card = move_from_deck(Vector2(80, 66) + Vector2(i * 40, 0), 0)
+		board.push_back(card)
+		await card.move_finished
+		card.z_index = i + 1
+
+	await get_tree().create_timer(0.3).timeout
+
+	for card in board:
+		await card.flip()
+
+func turn() -> void:
+	await move_from_deck(discard_position, 0).move_finished
+
+	var card = move_from_deck(Vector2(200, 66), 0)
+	board.push_back(card)
+	await card.move_finished
+	card.z_index = 4
+
+	card.flip()
+
+func river() -> void:
+	await move_from_deck(discard_position, 0).move_finished
+
+	var card = move_from_deck(Vector2(240, 66), 0)
+	board.push_back(card)
+	await card.move_finished
+	card.z_index = 5
+
+	card.flip()
+
+func return_home() -> void:
+	for card in cards:
+		if not card.position.is_equal_approx(Vector2(40, 65)):
+			card.move_to(Vector2(40, 65), 0)
+
+			if not card.face_down:
+				card.flip()
+
+			deck.push_back(card)
 
 func _ready() -> void:
 	for i in 13:
@@ -59,6 +108,9 @@ func _ready() -> void:
 
 			add_child(card)
 	
-	await get_tree().create_timer(1.5).timeout
-
-	deal()
+	await deal()
+	await flop()
+	await turn()
+	await river()
+	await get_tree().create_timer(2).timeout
+	return_home()

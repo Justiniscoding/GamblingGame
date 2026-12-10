@@ -26,10 +26,16 @@ func flip() -> void:
 
 	var tween = get_tree().create_tween()
 
-	tween.tween_property(to_hide, "scale:x", 0.0, 0.15)
-	tween.tween_property(to_show, "scale:x", 1.0, 0.15)
+	to_show.show()
+
+	tween.tween_property(to_hide, "scale:x", 0.0, 0.1)
+	tween.tween_property(to_show, "scale:x", 1.0, 0.1)
 
 	tween.play()
+
+	await tween.finished
+
+	to_hide.hide()
 
 func _ready() -> void:
 	$Face.frame = suit * 14 + card_number - 1
@@ -39,8 +45,10 @@ func _ready() -> void:
 
 	if face_down:
 		$Face.scale.x = 0
+		$Face.hide()
 	else:
 		$Pattern.scale.x = 0
+		$Pattern.hide()
 
 func move_to(target: Vector2, rot: float) -> void:
 	target_position = target

@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bqb5sfag2u8sj" path="res://Scenes/npc.tscn" id="7_1l0tm"]
 [ext_resource type="PackedScene" uid="uid://ramudv84eysk" path="res://Scenes/higher_or_lower.tscn" id="8_v158k"]
 [ext_resource type="Texture2D" uid="uid://ydou66lqabyj" path="res://Art/Casino Owner For MFG JAM.png" id="9_h4fw4"]
+[ext_resource type="PackedScene" uid="uid://c35u3cw7f405l" path="res://Scenes/poker.tscn" id="12_rku1e"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_4042a"]
 vertices = PackedVector2Array(217, 76, 261, 76, 325.17188, 151, 267.6875, 151, 117, 132, 117, 88, 139.52344, 142.86719, 251.13281, 153.07031, 206.07031, 153.10938, 330.8203, -13.0703125, 261, 32, -43, -18.921875, 217, 32, 40.773438, 154.99219, -43, 151.21875, 73, 88, 73, 132, 72.89844, 150.96875, 108.34375, 153.92969, 226.14063, 158.82813)
@@ -188,3 +189,20 @@ offset_top = -36.0
 offset_right = -1.0
 offset_bottom = -36.0
 metadata/_edit_use_anchors_ = true
+
+[node name="Poker" parent="." unique_id=378326152 instance=ExtResource("5_wowpa")]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(215, 134)
+machine_scene = ExtResource("12_rku1e")
+text = "Poker"
+
+[node name="Sprite2D" type="Sprite2D" parent="Poker" unique_id=550152095]
+modulate = Color(0.8829469, 0.23559007, 0.76684505, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_3dryh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Poker" unique_id=119282848]
+shape = SubResource("CircleShape2D_xs5hf")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="Poker" unique_id=322626773]
+vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
