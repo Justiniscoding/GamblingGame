@@ -21,10 +21,13 @@ func _ready() -> void:
 	goToNextMarker()
 	
 func interaction() -> void:
-	DialogManager.load_dialog(["i am an npc", "i do npc things"], load("res://icon.svg"))
+	DialogManager.load_dialog(["I am an npc", "I do npc things", "ALL CAPS TEST"], load("res://icon.svg"))
 	playing_dialog = true
 
 func exited() -> void:
+	if playing_dialog and DialogManager.showing_dialog:
+		DialogManager.close_dialog()
+
 	playing_dialog = false
 	
 func onVelocityComputed(safeVelocity: Vector2) -> void:
