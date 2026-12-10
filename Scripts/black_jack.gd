@@ -32,55 +32,22 @@ var currentTurn = 1
 var deck: Array
 
 func initDeck() -> void:
-	for i in 52:
-		var currentCardNum = i + 1
-		var j
-		if currentCardNum <= 13:
-			currentSuite = "Hearts"
-			numToSubtract = 0
-			j = 1
-		elif currentCardNum <= 26:
-			currentSuite = "Spades"
-			numToSubtract = 13
-			j =3
-		elif currentCardNum <= 39:
-			currentSuite = "Diamonds"
-			numToSubtract = 26
-			j = 0
-		elif currentCardNum <= 52:
-			currentSuite = "Clubs"
-			numToSubtract = 39
-			j = 2
+	for i in 13:
+		for j in 4:
+			var card = card_scene.instantiate()
 
-			
-		var cardMinus = currentCardNum - numToSubtract
-		
-		var card = card_scene.instantiate()
+			card.card_number = i + 1
 
-		card.card_number = cardMinus
+			card.suit = j
+			card.face_down = true
 
-		card.suit = j
-		card.face_down = true
+			card.position.x = 40
+			card.position.y = 65
 
-		card.position.x = 40
-		card.position.y = 65
+			cards.push_back(card)
+			deck.push_back(card)
 
-		#cards.push_back(card)
-		deck.push_back(card)
-
-		add_child(card)
-		if cardMinus == 1:
-			cardToAdd = "Ace of " + currentSuite
-		elif cardMinus <= 10:
-			cardToAdd = str(cardMinus) + " of " + currentSuite
-		elif cardMinus == 11:
-			cardToAdd = "Jack of " + currentSuite
-		elif cardMinus == 12:
-			cardToAdd = "Queen of " + currentSuite
-		elif cardMinus == 13:
-			cardToAdd = "King of " + currentSuite
-			
-		cards.append(cardToAdd)
+			add_child(card)
 
 func _ready() -> void:
 	initDeck()
@@ -138,46 +105,38 @@ func _physics_process(delta: float) -> void:
 	
 func initialDeal() -> void:
 	for i in 2:	
-		var player1Card = cards.pick_random()
+		var player1Card = deck.pick_random()
 		player1Hand.append(player1Card)
-		cards.erase(player1Card)
+		deck.erase(player1Card)
 	for i in 2:	
-		var player2Card = cards.pick_random()
+		var player2Card = deck.pick_random()
 		player2Hand.append(player2Card)
-		cards.erase(player2Card)
+		deck.erase(player2Card)
 	for i in 2:	
-		var player3Card = cards.pick_random()
+		var player3Card = deck.pick_random()
 		player3Hand.append(player3Card)
-		cards.erase(player3Card)
+		deck.erase(player3Card)
 	for i in 2:	
-		var yourCard = cards.pick_random()
+		var yourCard = deck.pick_random()
 		yourHand.append(yourCard)
-		cards.erase(yourCard)
+		deck.erase(yourCard)
 
 func getValueOfHand(hand: Array) -> int:
 	var handValue = 0
 	var acesInHand = 0
-	for i in hand:
-		var currentCardSuite
-		if i.contains("Hearts"):
-			currentSuite = "Hearts"
-		elif i.contains("Diamonds"):
-			currentSuite = "Diamonds"
-		elif i.contains("Spades"):
-			currentSuite = "Spades"
-		elif i.contains("Clubs"):
-			currentSuite = "Clubs"
-		
-		if i.contains("King") or i.contains("Jack") or i.contains("Queen"):
+	for card in hand:
+		if card.card_number >= 10:
 			handValue += 10
-		elif !i.contains("Ace"): 
-			i.replace(" of " + currentSuite, "")
-			handValue += int(i)
+		elif card.card_number != 1: 
+			handValue += int(card.card_number)
 		else:
 			acesInHand += 1
+
 	numOf11s = 0
-	for i in acesInHand:
+
+	for card in acesInHand:
 		var aceValue = 11
+
 		if handValue + aceValue > 21 or numOf11s >= 1:
 			aceValue = 1
 		else:

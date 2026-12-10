@@ -7,16 +7,19 @@
 script = ExtResource("1_81vyr")
 
 [node name="CardTable" type="Sprite2D" parent="." unique_id=627273385]
-position = Vector2(164, 267)
 texture = ExtResource("2_33dal")
+centered = false
+vframes = 3
 
 [node name="CardTable2" type="Sprite2D" parent="." unique_id=1924077299]
-position = Vector2(165, -93)
 texture = ExtResource("2_33dal")
+centered = false
+vframes = 3
+frame = 2
 
 [node name="Label" type="Label" parent="." unique_id=1488076895]
 offset_left = 71.0
-offset_top = 36.0
+offset_top = 2.0
 offset_right = 272.0
-offset_bottom = 59.0
+offset_bottom = 25.0
 text = "Left To Hit, Right To Stand"
