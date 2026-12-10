@@ -17,8 +17,13 @@ var player1Hand: Array
 var player2Hand: Array
 var player3Hand:Array
 
+var player1Score
+var player2Score
+var player3Score
+var yourScore
+
 var gameIsOver = false
-var currentTurn = 4
+var currentTurn = 1
 
 func initDeck() -> void:
 	for i in 52:
@@ -54,13 +59,56 @@ func initDeck() -> void:
 func _ready() -> void:
 	initDeck()
 	initialDeal()
-	print(player1Hand)
-	print(getValueOfHand(player1Hand))
+	print("your hand", yourHand)
 
-#func _physics_process(delta: float) -> void:
-	#while !gameIsOver:
-		#if currentTurn != 4:
-			#
+
+func _physics_process(delta: float) -> void:
+	if !gameIsOver:
+		if currentTurn != 4:
+			var playerTurnNum
+			var stand = false
+			if currentTurn == 1:
+				stand = false
+				while not stand:
+					var playerHandValue = getValueOfHand(player1Hand)
+					if playerHandValue <= 17:
+						deal(1)
+					else:
+						player1Score = getValueOfHand(player1Hand)
+						stand = true
+						currentTurn += 1
+			if currentTurn == 2:
+				stand = false
+				while not stand:
+					var playerHandValue = getValueOfHand(player2Hand)
+					if playerHandValue <= 17:
+						deal(2)
+					else:
+						player2Score = getValueOfHand(player1Hand)
+						stand = true
+						currentTurn += 1
+			if currentTurn == 3:
+				stand = false
+				while not stand:
+					var playerHandValue = getValueOfHand(player3Hand)
+					if playerHandValue <= 17:
+						deal(3)
+					else:
+						player3Score = getValueOfHand(player3Hand)
+						stand = true
+						currentTurn += 1
+		else:
+			if Input.is_action_just_pressed("ui_left"):
+				deal(4)
+				print("your hand", yourHand)
+			if Input.is_action_just_pressed("ui_right"):
+				gameIsOver = true
+				yourScore = getValueOfHand(yourHand)
+				print("your hand", yourHand)
+				print(yourScore)
+				print(player1Hand)
+				print(player1Score)
+				
 	
 func initialDeal() -> void:
 	for i in 2:	

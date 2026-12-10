@@ -4,3 +4,13 @@
 
 [node name="BlackJack" type="Node2D" unique_id=2115417448]
 script = ExtResource("1_81vyr")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=966287249]
+position = Vector2(134, 70)
+
+[node name="Label" type="Label" parent="." unique_id=1488076895]
+offset_left = 38.0
+offset_top = 51.0
+offset_right = 239.0
+offset_bottom = 74.0
+text = "Left To Hit, Right To Stand"
