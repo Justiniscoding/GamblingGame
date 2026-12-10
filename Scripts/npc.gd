@@ -24,7 +24,7 @@ func interaction() -> void:
 	DialogManager.load_dialog(["I am an npc", "I do npc things", "ALL CAPS TEST"], load("res://icon.svg"))
 	playing_dialog = true
 
-func exited() -> void:
+func exited_interaction() -> void:
 	if playing_dialog and DialogManager.showing_dialog:
 		DialogManager.close_dialog()
 

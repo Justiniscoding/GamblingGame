@@ -4,18 +4,88 @@
 [ext_resource type="PackedScene" uid="uid://cyjr2n4p8mjl" path="res://Scenes/slot_icons.tscn" id="1_03c2u"]
 [ext_resource type="Texture2D" uid="uid://dbolghokrby0i" path="res://Art/Slot Machine Close Up.png" id="3_s1yih"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1yih"]
+atlas = ExtResource("3_s1yih")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rg1w"]
+atlas = ExtResource("3_s1yih")
+region = Rect2(320, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ab6dg"]
+atlas = ExtResource("3_s1yih")
+region = Rect2(640, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_33385"]
+atlas = ExtResource("3_s1yih")
+region = Rect2(960, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pyjcy"]
+atlas = ExtResource("3_s1yih")
+region = Rect2(960, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pxobf"]
+atlas = ExtResource("3_s1yih")
+region = Rect2(640, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jd2m2"]
+atlas = ExtResource("3_s1yih")
+region = Rect2(320, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_beykt"]
+atlas = ExtResource("3_s1yih")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xs5hf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1yih")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rg1w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ab6dg")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_33385")
+}],
+"loop": 0,
+"name": &"pull_down",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_pyjcy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pxobf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jd2m2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_beykt")
+}],
+"loop": 0,
+"name": &"pull_up",
+"speed": 20.0
+}]
+
 [node name="Slot Machine" type="Node2D" unique_id=485134039]
 script = ExtResource("1_0ucjj")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=356709895]
-texture = ExtResource("3_s1yih")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1713546911]
+sprite_frames = SubResource("SpriteFrames_xs5hf")
+animation = &"pull_down"
 centered = false
 
 [node name="Slots" type="Node2D" parent="." unique_id=1710352544]
 
 [node name="Slot1" type="Polygon2D" parent="Slots" unique_id=700894950]
 clip_children = 1
-position = Vector2(79, 50)
+position = Vector2(80, 50)
 polygon = PackedVector2Array(0, 0.9999995, 63.999992, 0.9999995, 63.999992, 58.999996, 0, 58.999996)
 
 [node name="Slot Icons" parent="Slots/Slot1" unique_id=1662630286 instance=ExtResource("1_03c2u")]
@@ -36,3 +106,11 @@ polygon = PackedVector2Array(0, 1, 64, 1, 64, 59, 0, 59)
 
 [node name="Slot Icons" parent="Slots/Slot3" unique_id=766065963 instance=ExtResource("1_03c2u")]
 position = Vector2(32, 32)
+
+[node name="Pull" type="Button" parent="." unique_id=1438993198]
+clip_children = 1
+offset_left = 288.0
+offset_top = 37.0
+offset_right = 316.0
+offset_bottom = 129.0
+mouse_default_cursor_shape = 2

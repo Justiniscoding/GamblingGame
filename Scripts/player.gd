@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const speed = 300
+const speed = 200
 const acceleration = 0.2
 const decelleration = 0.3
 

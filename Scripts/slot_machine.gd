@@ -9,6 +9,9 @@ var rand_time = 0.5 - randf()
 
 var shake_tween: Tween
 
+func _ready() -> void:
+	$Pull.connect("pressed", pull)
+
 func calculate_win() -> void:
 	var icons = []
 
@@ -35,6 +38,8 @@ func calculate_win() -> void:
 
 		shake_tween = get_tree().create_tween()
 
+		shake_tween.tween_await(get_tree().create_timer(0.15).timeout)
+
 		shake_tween.tween_property(self, "position:x", randf_range(5, 10), 0.05)
 		shake_tween.tween_property(self, "position:x", -randf_range(5, 10), 0.10)
 		shake_tween.tween_property(self, "position:x", 0.0, 0.05)
@@ -43,20 +48,24 @@ func calculate_win() -> void:
 
 	Global.change_money(10 * multiplier)
 
+func pull() -> void:
+	$AnimatedSprite2D.play("pull_down")
+
+	await $AnimatedSprite2D.animation_finished
+
+	$AnimatedSprite2D.play("pull_up")
+
+	if not is_spinning and visible:
+		Global.change_money(-10)
+
+		for i in range($Slots.get_child_count()):
+			$Slots.get_child(i).get_child(0).start(200 + 150 * i)
+
+		is_spinning = true
+
 func _process(delta: float) -> void:
-	var icons = []
-
-	for i in range(3):
-		icons.push_back($Slots.get_child(i).get_child(0).get_icon())
-
 	if Input.is_action_just_pressed("space"):
-		if not is_spinning and visible:
-			Global.change_money(-10)
-
-			for i in range($Slots.get_child_count()):
-				$Slots.get_child(i).get_child(0).start(200 + 150 * i)
-
-			is_spinning = true
+		pull()
 	
 	if is_spinning:
 		spin_time += delta
