@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://hq8vogyyngu8" path="res://Scripts/black_jack.gd" id="1_81vyr"]
 [ext_resource type="Texture2D" uid="uid://b3ln28834ymw7" path="res://Art/CARD TABLE.png" id="2_33dal"]
+[ext_resource type="PackedScene" uid="uid://dmk0y0k1m2fr7" path="res://Scenes/card.tscn" id="3_nu2ws"]
 
 [node name="BlackJack" type="Node2D" unique_id=2115417448]
 script = ExtResource("1_81vyr")
@@ -23,3 +24,11 @@ offset_top = 2.0
 offset_right = 272.0
 offset_bottom = 25.0
 text = "Left To Hit, Right To Stand"
+
+[node name="Card" parent="." unique_id=508561028 instance=ExtResource("3_nu2ws")]
+position = Vector2(-79.00001, 129)
+rotation = 0.7853982
+
+[node name="Card2" parent="." unique_id=848497703 instance=ExtResource("3_nu2ws")]
+position = Vector2(-73.99999, 146)
+rotation = 0.7853982

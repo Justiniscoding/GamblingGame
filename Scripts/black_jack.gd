@@ -51,11 +51,14 @@ func initDeck() -> void:
 
 func _ready() -> void:
 	initDeck()
-	initialDeal()
+	set_physics_process(false)
+	await initialDeal()
+	set_physics_process(true)
 	print("your hand", yourHand)
 
 
 func _physics_process(delta: float) -> void:
+
 	if !gameIsOver:
 		if currentTurn != 4:
 			var playerTurnNum
@@ -107,7 +110,12 @@ func initialDeal() -> void:
 	for i in 2:	
 		var player1Card = deck.pick_random()
 		player1Hand.append(player1Card)
+		player1Card.z_index = 999
+		player1Card.move_to(Vector2(57 + (8 * i),121 + (3 * i)), 45)
+		player1Card.flip()
 		deck.erase(player1Card)
+		await get_tree().create_timer(0.5).timeout
+		player1Card.z_index = 700 + i
 	for i in 2:	
 		var player2Card = deck.pick_random()
 		player2Hand.append(player2Card)
@@ -146,20 +154,37 @@ func getValueOfHand(hand: Array) -> int:
 	return handValue
 
 func deal(playerNum) -> void:
-	var cardToDeal = cards.pick_random()
-	cards.erase(cardToDeal)
-	
+	set_physics_process(false)
+	var cardToDeal = deck.pick_random()
+	deck.erase(cardToDeal)
+	#await get_tree().create_timer(0.5).timeout
 	if playerNum == 1:
 		player1Hand.append(cardToDeal)
-		
+		cardToDeal.z_index = 999
+		cardToDeal.move_to(Vector2(57 + (8 * (player1Hand.size() - 1)),121 + (3 * (player1Hand.size() -1 ))), 45)
+		cardToDeal.flip()
+		await cardToDeal.move_finished
+		cardToDeal.z_index = 750 + player1Hand.size()
+
 	if playerNum == 2:
 		player2Hand.append(cardToDeal)
 	if playerNum == 3:
 		player3Hand.append(cardToDeal)
 	if playerNum == 4:
 		yourHand.append(cardToDeal)
+	
+	set_physics_process(true)
 		
 	
+func move_from_deck(pos: Vector2, rot: float) -> Node:
+	var rand_card = deck.pick_random()
+	rand_card.z_index = 999
+	rand_card.move_to(pos, rot)
+
+	deck.erase(rand_card)
+
+	return rand_card
+
 	
 
 	
