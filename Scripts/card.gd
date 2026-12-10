@@ -4,7 +4,7 @@ enum CardSuit {
 	DIAMONDS,
 	HEARTS,
 	CLUBS,
-	SPACES
+	SPADES
 }
 
 @export var card_number := 13
@@ -49,6 +49,35 @@ func _ready() -> void:
 	else:
 		$Pattern.scale.x = 0
 		$Pattern.hide()
+
+func _to_string() -> String:
+	var number_str
+
+	if card_number == 13:
+		number_str = "King"
+	elif card_number == 12:
+		number_str = "Queen"
+	elif card_number == 11:
+		number_str = "Jack"
+	elif card_number >= 2:
+		number_str = str(card_number)
+	else:
+		number_str = "Ace"
+	
+	var suit_str
+
+	match suit:
+		0:
+			suit_str = "Diamonds"
+		1:
+			suit_str = "Hearts"
+		2:
+			suit_str = "Clubs"
+		3: 
+			suit_str = "Spades"
+
+	return number_str + " of " + suit_str
+
 
 func move_to(target: Vector2, rot: float) -> void:
 	target_position = target

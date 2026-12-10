@@ -6,6 +6,7 @@ const card_script = preload("res://Scripts/card.gd")
 var cards: Array[Node]
 var deck: Array[Node]
 var board: Array[Node]
+var hands: Array[Array]
 
 const card_hand_positions := [
 	Vector2(57, 123),
@@ -42,8 +43,10 @@ func deal() -> void:
 
 		await card.move_finished
 
-		if i == 1 or i == 4:
-			card.flip()
+		hands[i % 3].push_back(card)
+
+		# if i == 1 or i == 4:
+		card.flip()
 		card.z_index = i + 1
 
 func flop() -> void:
@@ -93,8 +96,11 @@ func return_home() -> void:
 func reset_game() -> void:
 	return_home()
 	board = []
+	hands = [[], [], []]
 
 func _ready() -> void:
+	Engine.time_scale = 16.0
+	hands = [[], [], []]
 	for i in 13:
 		for j in 4:
 			var card = card_scene.instantiate()
@@ -116,6 +122,12 @@ func _ready() -> void:
 	await flop()
 	await turn()
 	await river()
-	await get_tree().create_timer(2).timeout
 
-	reset_game()
+	for hand in hands:
+		print("hand")
+		for card in hand:
+			print(card)
+
+	# await get_tree().create_timer(2).timeout
+	#
+	# reset_game()
