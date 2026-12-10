@@ -90,6 +90,10 @@ func return_home() -> void:
 
 			deck.push_back(card)
 
+func reset_game() -> void:
+	return_home()
+	board = []
+
 func _ready() -> void:
 	for i in 13:
 		for j in 4:
@@ -113,4 +117,5 @@ func _ready() -> void:
 	await turn()
 	await river()
 	await get_tree().create_timer(2).timeout
-	return_home()
+
+	reset_game()

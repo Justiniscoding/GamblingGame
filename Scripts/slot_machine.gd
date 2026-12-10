@@ -49,13 +49,13 @@ func calculate_win() -> void:
 	Global.change_money(10 * multiplier)
 
 func pull() -> void:
-	$AnimatedSprite2D.play("pull_down")
-
-	await $AnimatedSprite2D.animation_finished
-
-	$AnimatedSprite2D.play("pull_up")
-
 	if not is_spinning and visible:
+		$AnimatedSprite2D.play("pull_down")
+
+		await $AnimatedSprite2D.animation_finished
+
+		$AnimatedSprite2D.play("pull_up")
+
 		Global.change_money(-10)
 
 		for i in range($Slots.get_child_count()):
