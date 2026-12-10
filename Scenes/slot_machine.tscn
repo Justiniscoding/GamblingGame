@@ -2,43 +2,37 @@
 
 [ext_resource type="Script" uid="uid://dyq4mbusoyqx2" path="res://Scripts/slot_machine.gd" id="1_0ucjj"]
 [ext_resource type="PackedScene" uid="uid://cyjr2n4p8mjl" path="res://Scenes/slot_icons.tscn" id="1_03c2u"]
+[ext_resource type="Texture2D" uid="uid://dbolghokrby0i" path="res://Art/Slot Machine Close Up.png" id="3_s1yih"]
 
 [node name="Slot Machine" type="Node2D" unique_id=485134039]
 script = ExtResource("1_0ucjj")
 
-[node name="Label" type="Label" parent="." unique_id=841247721]
-offset_left = 66.0
-offset_top = 3.0
-offset_right = 685.0
-offset_bottom = 140.0
-theme_override_font_sizes/font_size = 30
-text = "slot machine"
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=356709895]
+texture = ExtResource("3_s1yih")
+centered = false
 
 [node name="Slots" type="Node2D" parent="." unique_id=1710352544]
 
 [node name="Slot1" type="Polygon2D" parent="Slots" unique_id=700894950]
 clip_children = 1
-position = Vector2(32, 56)
-polygon = PackedVector2Array(0, 0, 64, 0, 64, 64, 0, 64)
+position = Vector2(79, 50)
+polygon = PackedVector2Array(0, 0.9999995, 63.999992, 0.9999995, 63.999992, 58.999996, 0, 58.999996)
 
 [node name="Slot Icons" parent="Slots/Slot1" unique_id=1662630286 instance=ExtResource("1_03c2u")]
 position = Vector2(32, 32)
-scale = Vector2(2, 2)
 
 [node name="Slot2" type="Polygon2D" parent="Slots" unique_id=1703944578]
 clip_children = 1
-position = Vector2(112, 56)
-polygon = PackedVector2Array(0, 0, 64, 0, 64, 64, 0, 64)
+position = Vector2(129, 50)
+polygon = PackedVector2Array(0, 1, 64, 1, 64, 59, 0, 59)
 
 [node name="Slot Icons" parent="Slots/Slot2" unique_id=228170990 instance=ExtResource("1_03c2u")]
 position = Vector2(32, 32)
-scale = Vector2(2, 2)
 
 [node name="Slot3" type="Polygon2D" parent="Slots" unique_id=2039009297]
 clip_children = 1
-position = Vector2(193, 56)
-polygon = PackedVector2Array(0, 0, 64, 0, 64, 64, 0, 64)
+position = Vector2(176, 50)
+polygon = PackedVector2Array(0, 1, 64, 1, 64, 59, 0, 59)
 
 [node name="Slot Icons" parent="Slots/Slot3" unique_id=766065963 instance=ExtResource("1_03c2u")]
 position = Vector2(32, 32)
-scale = Vector2(2, 2)

@@ -7,24 +7,48 @@ var spin_time = 0
 
 var rand_time = 0.5 - randf()
 
+var shake_tween: Tween
+
 func calculate_win() -> void:
 	var icons = []
 
 	for i in range(3):
 		icons.push_back($Slots.get_child(i).get_child(0).get_icon())
 	
-	var prize = 5
+	var multiplier = 0
 	
-	if icons[0] == icons[1] and icons[1] == icons[2]:
-		prize *= 96 
-	elif icons[0] == icons[1] or icons[0] == icons[2] or icons[1] == icons[2]:
-		prize *= 32
-	elif icons[0] == 0 or icons[1] == 0 or icons[2] == 0:
-		prize *= 2
+	if icons[0] == icons[1] and icons[0] == icons[2]: # three of same
+		if icons[0] == 1: # 7
+			multiplier = 100
+		elif icons[0] == 0: # bar
+			multiplier = 50
+		else:
+			multiplier = 10
+	elif icons[0] == 4 and icons[1] == 4 or icons[0] == 4 and icons[2] == 4 or icons[1] == 4 and icons[2] == 4: # two cherries
+		multiplier = 5
+	elif icons[0] == 4 or icons[1] == 4 or icons[2] == 4: # one cherry
+		multiplier = 2
 	
-	Global.change_money(prize)
+	if multiplier == 0:
+		if shake_tween and shake_tween.is_running():
+			shake_tween.kill()
+
+		shake_tween = get_tree().create_tween()
+
+		shake_tween.tween_property(self, "position:x", randf_range(5, 10), 0.05)
+		shake_tween.tween_property(self, "position:x", -randf_range(5, 10), 0.10)
+		shake_tween.tween_property(self, "position:x", 0.0, 0.05)
+
+		shake_tween.play()
+
+	Global.change_money(10 * multiplier)
 
 func _process(delta: float) -> void:
+	var icons = []
+
+	for i in range(3):
+		icons.push_back($Slots.get_child(i).get_child(0).get_icon())
+
 	if Input.is_action_just_pressed("space"):
 		if not is_spinning and visible:
 			Global.change_money(-10)
