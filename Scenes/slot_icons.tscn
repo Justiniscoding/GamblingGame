@@ -7,9 +7,9 @@
 script = ExtResource("1_vh4a2")
 
 [node name="Sprite1" type="Sprite2D" parent="." unique_id=458907737]
-position = Vector2(0, -176)
+position = Vector2(0, -144)
 texture = ExtResource("1_tlend")
 
 [node name="Sprite2" type="Sprite2D" parent="." unique_id=805681918]
-position = Vector2(0, -560)
+position = Vector2(0, -528)
 texture = ExtResource("1_tlend")

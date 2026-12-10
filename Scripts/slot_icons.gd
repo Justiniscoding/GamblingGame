@@ -17,7 +17,7 @@ func stop() -> void:
 	set_process(false)
 
 func get_icon() -> int:
-	var current_pos: int = (17 - $Sprite1.position.y) / 32
+	var current_pos: int = (176 - $Sprite1.position.y) / 32
 
 	return ((current_pos % 12) + 12) % 12
 
