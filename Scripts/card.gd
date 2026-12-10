@@ -9,9 +9,12 @@ enum CardSuit {
 
 @export var card_number := 13
 @export var suit := CardSuit.CLUBS
-@export var face_down := true
+@export var face_down := false
+
+const MOVE_SPEED = 150
 
 var target_position: Vector2
+var target_rotation: float
 
 func flip() -> void:
 	face_down = !face_down
@@ -32,20 +35,19 @@ func _ready() -> void:
 
 	set_process(false)
 
-	move_to(Vector2(300, 130))
-
 	if face_down:
 		$Face.scale.x = 0
 	else:
 		$Pattern.scale.x = 0
 
-func move_to(target: Vector2) -> void:
+func move_to(target: Vector2, rot: float) -> void:
 	target_position = target
+	target_rotation = rot
 	set_process(true)
 
 func _process(delta: float) -> void:
-	position = lerp(position, target_position, 1.5 * delta)
+	position = position.move_toward(target_position, MOVE_SPEED * delta)
+	rotation_degrees = move_toward(rotation_degrees, target_rotation, MOVE_SPEED * delta)
 
 	if position.is_equal_approx(target_position):
-		print("got here")
 		set_process(false)

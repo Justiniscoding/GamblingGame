@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c35u3cw7f405l"]
+
+[ext_resource type="Script" uid="uid://cejrae6lv2wwd" path="res://Scripts/poker.gd" id="1_3xkfc"]
+[ext_resource type="Texture2D" uid="uid://b3ln28834ymw7" path="res://Art/CARD TABLE.png" id="1_m0840"]
+[ext_resource type="PackedScene" uid="uid://dmk0y0k1m2fr7" path="res://Scenes/card.tscn" id="3_qmpik"]
+
+[node name="Poker" type="Node2D" unique_id=41599333]
+script = ExtResource("1_3xkfc")
+
+[node name="Table" type="Sprite2D" parent="." unique_id=516288380]
+texture = ExtResource("1_m0840")
+centered = false
+vframes = 3
+
+[node name="Pattern" type="Sprite2D" parent="Table" unique_id=2082772163]
+texture = ExtResource("1_m0840")
+centered = false
+vframes = 3
+frame = 1
+
+[node name="Card" parent="." unique_id=508561028 instance=ExtResource("3_qmpik")]
+position = Vector2(160, 131)
