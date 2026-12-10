@@ -57,10 +57,10 @@ func _ready() -> void:
 	print(player1Hand)
 	print(getValueOfHand(player1Hand))
 
-func _physics_process(delta: float) -> void:
-	while !gameIsOver:
-		if currentTurn != 4:
-			print("hi")
+#func _physics_process(delta: float) -> void:
+	#while !gameIsOver:
+		#if currentTurn != 4:
+			#
 	
 func initialDeal() -> void:
 	for i in 2:	
@@ -114,7 +114,17 @@ func getValueOfHand(hand: Array) -> int:
 
 func deal(playerNum) -> void:
 	var cardToDeal = cards.pick_random()
+	cards.erase(cardToDeal)
 	
+	if playerNum == 1:
+		player1Hand.append(cardToDeal)
+	if playerNum == 2:
+		player2Hand.append(cardToDeal)
+	if playerNum == 3:
+		player3Hand.append(cardToDeal)
+	if playerNum == 4:
+		yourHand.append(cardToDeal)
+		
 	
 	
 
