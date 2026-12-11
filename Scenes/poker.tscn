@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cejrae6lv2wwd" path="res://Scripts/poker.gd" id="1_3xkfc"]
 [ext_resource type="Texture2D" uid="uid://b3ln28834ymw7" path="res://Art/CARD TABLE.png" id="1_m0840"]
+[ext_resource type="FontFile" uid="uid://degd1lxlosbfg" path="res://Art/money font.png" id="3_qmpik"]
+[ext_resource type="PackedScene" uid="uid://dba2nhqv0whlg" path="res://Scenes/action_button.tscn" id="4_ktyqh"]
 
 [node name="Poker" type="Node2D" unique_id=41599333]
 script = ExtResource("1_3xkfc")
@@ -16,3 +18,33 @@ texture = ExtResource("1_m0840")
 centered = false
 vframes = 3
 frame = 1
+
+[node name="Pool" type="Label" parent="." unique_id=1522341951]
+modulate = Color(1, 1, 1, 0.98039216)
+offset_left = 239.0
+offset_top = 39.0
+offset_right = 304.0
+offset_bottom = 62.0
+theme_override_fonts/font = ExtResource("3_qmpik")
+text = "$0"
+horizontal_alignment = 2
+
+[node name="Bet" parent="." unique_id=354450235 instance=ExtResource("4_ktyqh")]
+offset_left = 108.0
+offset_top = 112.0
+offset_right = 140.0
+offset_bottom = 128.0
+
+[node name="Call" parent="." unique_id=882527666 instance=ExtResource("4_ktyqh")]
+offset_left = 108.0
+offset_top = 128.0
+offset_right = 140.0
+offset_bottom = 144.0
+type = 4
+
+[node name="Check" parent="." unique_id=1120899905 instance=ExtResource("4_ktyqh")]
+offset_left = 108.0
+offset_top = 128.0
+offset_right = 140.0
+offset_bottom = 144.0
+type = 0
