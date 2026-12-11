@@ -40,5 +40,4 @@ theme_override_font_sizes/font_size = 7
 theme_override_styles/normal = SubResource("StyleBoxEmpty_m7sn5")
 theme_override_styles/read_only = SubResource("StyleBoxEmpty_pr7k0")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_j2lxf")
-text = "12344"
 max_length = 5

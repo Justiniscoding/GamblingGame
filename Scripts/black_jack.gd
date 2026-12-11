@@ -57,11 +57,9 @@ func initDeck() -> void:
 			add_child(card)
 
 func _ready() -> void:
-	$LineEdit.grab_focus()
-	$LineEdit.modulate.a = 0.0
-	$LineEdit.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	$LineEdit.max_length = 4
+	initDeck()
 	set_physics_process(false)
+	$Bet.bet.connect(on_bet)
 
 func _physics_process(delta: float) -> void:
 	if !gameIsOver:
@@ -232,7 +230,7 @@ func gameOver() -> void:
 	set_physics_process(false)
 	$Label.show()
 	if getValueOfHand(yourHand) > 21:
-		$Label.text = "BUST YOU LOSE"
+		$Label.text = "BUST, YOU LOSE"
 	elif yourHand.size() == 2 and getValueOfHand(yourHand):
 		$Label.text = "BLACKJACK"
 		Global.change_money(int(bet) * 3)
@@ -247,17 +245,16 @@ func gameOver() -> void:
 	await get_tree().create_timer(2).timeout
 	reset_game()
 
-func _on_button_pressed() -> void:
-	bet = $LineEdit.text
-	$AnimatedSprite2D.hide()
-	$AnimatedSprite2D2.hide()
-	$Button.hide()
-	$Label2.hide()
-	initDeck()
-	Global.change_money(-1 * int(bet))
-	set_physics_process(false)
-	await initialDeal()
-	set_physics_process(true)
+func on_bet(amount) -> void:
+	if amount > Global.money or amount == 0 or is_nan(amount):
+		$Bet.shake()
+	else:
+		bet = str(amount) # stringifying because your code is bad will
+		$Bet.hide()
+		Global.change_money(-1 * int(bet))
+		set_physics_process(false)
+		await initialDeal()
+		set_physics_process(true)
 	
 func return_home() -> void:
 	for card in cards:
@@ -288,10 +285,6 @@ func reset_game() -> void:
 	standPressed = false
 
 	return_home()
-
-func _on_line_edit_text_changed(new_text: String) -> void:
-	$Label2.text = new_text
-	pass # Replace with function body.
 
 
 func _on_hit_pressed() -> void:

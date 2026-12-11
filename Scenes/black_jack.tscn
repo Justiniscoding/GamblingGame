@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://hq8vogyyngu8" path="res://Scripts/black_jack.gd" id="1_81vyr"]
 [ext_resource type="Texture2D" uid="uid://b3ln28834ymw7" path="res://Art/CARD TABLE.png" id="2_33dal"]
 [ext_resource type="Texture2D" uid="uid://s8ebi5k7nuv" path="res://Art/buttons_1.png" id="4_or8fe"]
-[ext_resource type="FontFile" uid="uid://degd1lxlosbfg" path="res://Art/money font.png" id="5_55y61"]
+[ext_resource type="PackedScene" uid="uid://dba2nhqv0whlg" path="res://Scenes/action_button.tscn" id="5_55y61"]
 [ext_resource type="FontFile" uid="uid://70oqr2ytd3dr" path="res://Art/main font.png" id="6_hxsds"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_55y61"]
@@ -91,42 +91,6 @@ centered = false
 vframes = 3
 frame = 2
 
-[node name="Button" type="Button" parent="." unique_id=2081030866]
-offset_left = 89.0
-offset_top = 140.0
-offset_right = 119.0
-offset_bottom = 155.0
-mouse_default_cursor_shape = 2
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=532154300]
-position = Vector2(104, 147)
-sprite_frames = SubResource("SpriteFrames_4042a")
-frame = 2
-
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=830050806]
-position = Vector2(104, 131)
-sprite_frames = SubResource("SpriteFrames_4042a")
-frame = 8
-
-[node name="Label2" type="Label" parent="." unique_id=957726880]
-modulate = Color(1, 1, 1, 0.98039216)
-offset_left = 90.0
-offset_top = 127.0
-offset_right = 118.0
-offset_bottom = 136.0
-theme_override_fonts/font = ExtResource("5_55y61")
-theme_override_font_sizes/font_size = 9
-vertical_alignment = 2
-clip_text = true
-
-[node name="LineEdit" type="LineEdit" parent="." unique_id=1363876909]
-offset_left = 91.0
-offset_top = 125.0
-offset_right = 117.0
-offset_bottom = 137.0
-theme_override_font_sizes/font_size = 2
-max_length = 5
-
 [node name="Hit" type="Button" parent="." unique_id=1715129136]
 visible = false
 offset_left = 114.0
@@ -169,7 +133,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
-[connection signal="text_changed" from="LineEdit" to="." method="_on_line_edit_text_changed"]
+[node name="Bet" parent="." unique_id=354450235 instance=ExtResource("5_55y61")]
+offset_left = 110.0
+offset_top = 141.0
+offset_right = 142.0
+offset_bottom = 157.0
+
 [connection signal="pressed" from="Hit" to="." method="_on_hit_pressed"]
 [connection signal="pressed" from="Stand" to="." method="_on_stand_pressed"]
