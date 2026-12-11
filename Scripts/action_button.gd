@@ -31,6 +31,9 @@ func _pressed() -> void:
 	$"Bet Menu/LineEdit".release_focus()
 	bet.emit(int($"Bet Menu/LineEdit".text))
 
+func change_button(new_type: ButtonType) -> void:
+	texture_normal.region.position.y = new_type * 16
+
 func _ready() -> void:
 	pos = position.x
 
@@ -38,6 +41,8 @@ func _ready() -> void:
 		$"Bet Menu".show()
 	else:
 		$"Bet Menu".hide()
+	
+	texture_normal = texture_normal.duplicate()
 
 	texture_normal.region.position.y = type * 16
 
@@ -50,6 +55,9 @@ func _ready() -> void:
 		else: 
 			valid_text = text
 			last_caret = $"Bet Menu/LineEdit".caret_column)
+	
+	$"Bet Menu/LineEdit".text_submitted.connect(func(_text):
+		_pressed())
 
 func shake() -> void:
 	if shake_tween and shake_tween.is_running():

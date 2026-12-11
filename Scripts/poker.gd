@@ -42,6 +42,8 @@ enum PokerHand{
 
 var pool := 0
 var turn_number = 0
+var in_for = [0, 0, 0]
+var first_check = -1
 
 func move_from_deck(pos: Vector2, rot: float) -> Node:
 	var rand_card = deck.pick_random()
@@ -249,34 +251,76 @@ func reset_game() -> void:
 	board = []
 	hands = [[], [], []]
 
-func enable_buttons() -> void:
-	$Bet.disabled = false
-	$Fold.disabled = false
-	$Call.disabled = false
-	$Check.disabled = false
-
-func disable_buttons() -> void:
-	$Bet.disabled = true
-	$Fold.disabled = true
-	$Call.disabled = true
-	$Check.disabled = true
+func hide_buttons() -> void:
+	$Bet.get_node("Bet Menu/LineEdit").text = ""
+	$Bet.hide()
+	$Call.hide()
+	$Check.hide()
 
 func increase_pool(amount: int) -> void:
 	pool += amount
 
 	$Pool.text = "$" + str(pool)
 
-func cpu_actions() -> void:
-	disable_buttons()
+func show_next_cards() -> void:
+	if board.size() == 0:
+		await flop()
+	elif board.size() == 3:
+		await turn()
+	else:
+		await river()
 
-	# if turn_number == 0:
-	# 	if hands[0][0].card_number == hands[0][1].card_number:
-	# 		increase_pool()
-	
-	enable_buttons()
+func cpu_actions() -> void:
+	hide_buttons()
+
+	await get_tree().create_timer(randf_range(1, 3)).timeout
+
+	if turn_number == 0:
+		if hands[0][0].card_number == hands[0][1].card_number:
+			var amount = randi_range(5, 15) + hands[0][1].card_number
+			increase_pool(amount)
+			in_for[0] = amount
+		elif hands[0][0].suit == hands[0][1].suit:
+			var amount = randi_range(2, 10)
+			increase_pool(amount)
+			in_for[0] = amount
+		elif randf() > 0.75:
+			var amount = randi_range(2, 5)
+			increase_pool(amount)
+			in_for[0] = amount
+		else:
+			first_check = 0
+	if turn_number == 2:
+		if pool != 0:
+			if hands[0][0].card_number == hands[0][1].card_number:
+				in_for[2] = pool
+			elif hands[0][0].suit == hands[0][1].suit and randf() > 0.5:
+				in_for[2] = pool
+			
+	turn_number += 1
+
+	if in_for[0] == in_for[1] and in_for[0] == in_for[2] and first_check == -1 and pool != 0:
+		print(in_for)
+		show_next_cards()
+
+	if turn_number % 3 == 1:
+		if pool != 0:
+			$Bet.change_button($Bet.ButtonType.RAISE)
+		$Bet.show()
+
+		if in_for[1] != pool:
+			$Call.show()
+		else:
+			$Check.show()
+	else:
+		if first_check == (turn_number % 3):
+			show_next_cards()
+			first_check = -1
+
+		cpu_actions()
 
 func _ready() -> void:
-	# disable_buttons()
+	hide_buttons()
 
 	hands = [[], [], []]
 	for i in 13:
@@ -298,14 +342,26 @@ func _ready() -> void:
 	
 	await deal()
 
-	# enable_buttons()
+	cpu_actions()
 
 	$Bet.bet.connect(func (amount: int):
 		if amount > Global.money or amount == 0 or is_nan(amount):
 			$Bet.shake()
 		else:
 			increase_pool(amount)
-			Global.change_money(-amount))
+			Global.change_money(-amount)
+			cpu_actions())
+	
+	$Call.was_pressed.connect(func ():
+		if in_for[0] > Global.money:
+			$Call.shake()
+		else:
+			Global.change_money(in_for[0] - in_for[1])
+			pool += in_for[0] - in_for[1]
+			in_for[1] = in_for[0]
+			first_check = -1
+			cpu_actions())
+
 	#
 	# $Next.pressed.connect(func():
 	# 	cpu_actions())

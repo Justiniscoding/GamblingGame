@@ -24,6 +24,7 @@ script = ExtResource("2_5scsd")
 type = 2
 
 [node name="Bet Menu" type="Sprite2D" parent="." unique_id=1796119036]
+visible = false
 position = Vector2(0, -16)
 texture = ExtResource("1_k8n73")
 centered = false

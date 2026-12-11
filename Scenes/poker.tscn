@@ -34,3 +34,17 @@ offset_left = 108.0
 offset_top = 112.0
 offset_right = 140.0
 offset_bottom = 128.0
+
+[node name="Call" parent="." unique_id=882527666 instance=ExtResource("4_ktyqh")]
+offset_left = 108.0
+offset_top = 128.0
+offset_right = 140.0
+offset_bottom = 144.0
+type = 4
+
+[node name="Check" parent="." unique_id=1120899905 instance=ExtResource("4_ktyqh")]
+offset_left = 108.0
+offset_top = 128.0
+offset_right = 140.0
+offset_bottom = 144.0
+type = 0
