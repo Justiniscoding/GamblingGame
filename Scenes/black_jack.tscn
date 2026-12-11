@@ -3,11 +3,83 @@
 [ext_resource type="Script" uid="uid://hq8vogyyngu8" path="res://Scripts/black_jack.gd" id="1_81vyr"]
 [ext_resource type="Texture2D" uid="uid://b3ln28834ymw7" path="res://Art/CARD TABLE.png" id="2_33dal"]
 [ext_resource type="PackedScene" uid="uid://dmk0y0k1m2fr7" path="res://Scenes/card.tscn" id="3_nu2ws"]
+[ext_resource type="Texture2D" uid="uid://s8ebi5k7nuv" path="res://Art/buttons_1.png" id="4_or8fe"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1phco"]
 font_size = 9
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_55y61"]
+atlas = ExtResource("4_or8fe")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxsds"]
+atlas = ExtResource("4_or8fe")
+region = Rect2(0, 16, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdq7i"]
+atlas = ExtResource("4_or8fe")
+region = Rect2(0, 32, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3mrl"]
+atlas = ExtResource("4_or8fe")
+region = Rect2(0, 48, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_32h6q"]
+atlas = ExtResource("4_or8fe")
+region = Rect2(0, 64, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6wca"]
+atlas = ExtResource("4_or8fe")
+region = Rect2(0, 80, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4k8mq"]
+atlas = ExtResource("4_or8fe")
+region = Rect2(0, 96, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uyjm0"]
+atlas = ExtResource("4_or8fe")
+region = Rect2(0, 112, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_06qi1"]
+atlas = ExtResource("4_or8fe")
+region = Rect2(0, 128, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4042a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_55y61")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxsds")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdq7i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3mrl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_32h6q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6wca")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4k8mq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uyjm0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_06qi1")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="BlackJack" type="Node2D" unique_id=2115417448]
 script = ExtResource("1_81vyr")
@@ -32,8 +104,25 @@ text = "Left To Hit, Right To Stand"
 label_settings = SubResource("LabelSettings_1phco")
 
 [node name="Card" parent="." unique_id=508561028 instance=ExtResource("3_nu2ws")]
-position = Vector2(122, 76)
+position = Vector2(38, -50)
 
 [node name="Card2" parent="." unique_id=848497703 instance=ExtResource("3_nu2ws")]
 position = Vector2(177, -136)
 rotation = 3.1415927
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=532154300]
+position = Vector2(104, 147)
+sprite_frames = SubResource("SpriteFrames_4042a")
+frame = 2
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=830050806]
+position = Vector2(104, 131)
+sprite_frames = SubResource("SpriteFrames_4042a")
+frame = 8
+
+[node name="LineEdit" type="LineEdit" parent="AnimatedSprite2D2" unique_id=1363876909]
+offset_left = -14.0
+offset_top = -6.0
+offset_right = 14.0
+offset_bottom = 9.0
+theme_override_font_sizes/font_size = 4
