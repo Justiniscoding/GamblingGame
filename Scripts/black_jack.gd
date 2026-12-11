@@ -233,14 +233,19 @@ func gameOver() -> void:
 	$Label.z_index = 999
 	if getValueOfHand(yourHand) > 21:
 		$Label.text = "BUST YOU LOSE"
+	elif yourHand.size() == 2 and getValueOfHand(yourHand):
+		$Label.text = "BLACKJACK"
+		Global.change_money(int(bet) * 3)
 	elif getValueOfHand(yourHand) > getValueOfHand(player3Hand) or getValueOfHand(player3Hand) > 21:
 		$Label.text = "YOU WIN"
-		Global.change_money(int(bet) * 3)
+		Global.change_money(int(bet) * 2)
 	elif getValueOfHand(yourHand) == getValueOfHand(player3Hand):
 		$Label.text = "PUSH"
 		Global.change_money(int(bet))
 	else:
-		$Label.text = "YOU LOSE"		
+		$Label.text = "YOU LOSE"	
+	await get_tree().create_timer(2).timeout
+	queue_free()	
 
 
 func _on_button_pressed() -> void:
