@@ -276,7 +276,7 @@ func cpu_actions() -> void:
 	enable_buttons()
 
 func _ready() -> void:
-	disable_buttons()
+	# disable_buttons()
 
 	hands = [[], [], []]
 	for i in 13:
@@ -298,10 +298,13 @@ func _ready() -> void:
 	
 	await deal()
 
-	enable_buttons()
+	# enable_buttons()
 
-	$Bet.pressed.connect(func ():
-		increase_pool(10))
-
-	$Next.pressed.connect(func():
-		cpu_actions())
+	$Bet.bet.connect(func (amount: int):
+		if amount > Global.money or amount == 0 or is_nan(amount):
+			$Bet.shake()
+		else:
+			increase_pool(amount))
+	#
+	# $Next.pressed.connect(func():
+	# 	cpu_actions())

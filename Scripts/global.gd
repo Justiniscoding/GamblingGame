@@ -11,9 +11,6 @@ var possibleMarkers
 func _ready() -> void:
 	possibleMarkers = get_tree().get_nodes_in_group("npc_markers")
 
-#func _process(delta: float) -> void:
-	#possibleMarkers = get_tree().get_nodes_in_group("npc_markers")
-
 func change_money(gain: int) -> void:
 	money += gain
 	money_changed.emit()
