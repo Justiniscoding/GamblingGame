@@ -14,6 +14,8 @@ var numToSubtract
 var cardToAdd
 var counter = 0
 
+var machine
+
 var hitPressed = false
 var standPressed = false
 
@@ -246,7 +248,7 @@ func gameOver() -> void:
 		$Label.text = "YOU LOSE"	
 	await get_tree().create_timer(2).timeout
 	queue_free()	
-
+	machine.im_about_to_die()
 
 func _on_button_pressed() -> void:
 	bet = $LineEdit.text
