@@ -304,7 +304,8 @@ func _ready() -> void:
 		if amount > Global.money or amount == 0 or is_nan(amount):
 			$Bet.shake()
 		else:
-			increase_pool(amount))
+			increase_pool(amount)
+			Global.change_money(-amount))
 	#
 	# $Next.pressed.connect(func():
 	# 	cpu_actions())

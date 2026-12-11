@@ -39,6 +39,8 @@ func interaction() -> void:
 
 	machine_tween.play()
 
+func im_about_to_die() -> void:
+	interaction()
 
 func exited() -> void:
 	if not scene:

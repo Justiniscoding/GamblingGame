@@ -67,8 +67,6 @@ func _ready() -> void:
 	$LineEdit.max_length = 4
 	set_physics_process(false)
 
-
-
 func _physics_process(delta: float) -> void:
 	if !gameIsOver:
 		if currentTurn != 2:
