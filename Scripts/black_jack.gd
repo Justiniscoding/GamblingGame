@@ -232,14 +232,17 @@ func deal(playerNum) -> void:
 	
 func gameOver() -> void:
 	set_physics_process(false)
+	$Label.z_index = 999
 	if getValueOfHand(yourHand) > 21:
-		$Label.text = "Bust You Lose"
-	elif getValueOfHand(yourHand) > getValueOfHand(player3Hand):
-		$Label.text = "You Win"
+		$Label.text = "BUST YOU LOSE"
+	elif getValueOfHand(yourHand) > getValueOfHand(player3Hand) or getValueOfHand(player3Hand) > 21:
+		$Label.text = "YOU WIN"
+		Global.change_money(int(bet) * 3)
 	elif getValueOfHand(yourHand) == getValueOfHand(player3Hand):
-		$Label.text = "Push"
+		$Label.text = "PUSH"
+		Global.change_money(int(bet))
 	else:
-		$Label.text = "You Lose"		
+		$Label.text = "YOU LOSE"		
 
 
 func _on_button_pressed() -> void:
@@ -249,6 +252,7 @@ func _on_button_pressed() -> void:
 	$Button.queue_free()
 	$Label2.queue_free()
 	initDeck()
+	Global.change_money(-1 * int(bet))
 	set_physics_process(false)
 	await initialDeal()
 	set_physics_process(true)

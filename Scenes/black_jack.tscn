@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://hq8vogyyngu8" path="res://Scripts/black_jack.gd" id="1_81vyr"]
 [ext_resource type="Texture2D" uid="uid://b3ln28834ymw7" path="res://Art/CARD TABLE.png" id="2_33dal"]
-[ext_resource type="PackedScene" uid="uid://dmk0y0k1m2fr7" path="res://Scenes/card.tscn" id="3_nu2ws"]
 [ext_resource type="Texture2D" uid="uid://s8ebi5k7nuv" path="res://Art/buttons_1.png" id="4_or8fe"]
 [ext_resource type="FontFile" uid="uid://degd1lxlosbfg" path="res://Art/money font.png" id="5_55y61"]
 [ext_resource type="FontFile" uid="uid://70oqr2ytd3dr" path="res://Art/main font.png" id="6_hxsds"]
@@ -92,13 +91,6 @@ centered = false
 vframes = 3
 frame = 2
 
-[node name="Card" parent="." unique_id=508561028 instance=ExtResource("3_nu2ws")]
-position = Vector2(38, -50)
-
-[node name="Card2" parent="." unique_id=848497703 instance=ExtResource("3_nu2ws")]
-position = Vector2(177, -136)
-rotation = 3.1415927
-
 [node name="Button" type="Button" parent="." unique_id=2081030866]
 offset_left = 89.0
 offset_top = 140.0
@@ -164,12 +156,14 @@ frame = 6
 
 [node name="Label" type="Label" parent="." unique_id=1764098670]
 texture_filter = 1
-offset_left = 35.0
-offset_top = 5.0
-offset_right = 285.0
-offset_bottom = 154.0
+offset_left = 37.0
+offset_top = 26.0
+offset_right = 287.0
+offset_bottom = 175.0
 theme_override_fonts/font = ExtResource("6_hxsds")
 theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 2
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
