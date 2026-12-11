@@ -14,6 +14,11 @@ var numToSubtract
 var cardToAdd
 var counter = 0
 
+var hitPressed = false
+var standPressed = false
+
+var bet
+
 var numOf11s = 0
 
 var yourHand: Array
@@ -30,6 +35,12 @@ var gameIsOver = false
 var currentTurn = 1
 
 var deck: Array
+
+func getBet() -> void:
+	var validBet = false
+	while !validBet:
+		if $AnimatedSprite2D/Button.pressed:
+			bet = $AnimatedSprite2D2/LineEdit.text
 
 func initDeck() -> void:
 	for i in 13:
@@ -50,10 +61,12 @@ func initDeck() -> void:
 			add_child(card)
 
 func _ready() -> void:
-	initDeck()
+	$LineEdit.grab_focus()
+	$LineEdit.modulate.a = 0.0
+	$LineEdit.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	$LineEdit.max_length = 4
 	set_physics_process(false)
-	await initialDeal()
-	set_physics_process(true)
+
 
 
 func _physics_process(delta: float) -> void:
@@ -98,11 +111,17 @@ func _physics_process(delta: float) -> void:
 						currentTurn += 1
 						gameIsOver = true
 		else:
-			if Input.is_action_just_pressed("ui_left"):
+			if hitPressed:
 				deal(4)
-			if Input.is_action_just_pressed("ui_right"):
+				hitPressed = false
+			if standPressed:
 				yourScore = getValueOfHand(yourHand)
 				currentTurn += 1
+				standPressed = false
+				$Hit.queue_free()
+				$Stand.queue_free()
+				$AnimatedSprite2D3.queue_free() 
+				$AnimatedSprite2D4.queue_free()
 	else:
 		gameOver()			
 	
@@ -214,12 +233,41 @@ func deal(playerNum) -> void:
 func gameOver() -> void:
 	set_physics_process(false)
 	if getValueOfHand(yourHand) > 21:
-		$Label.text = "Bust! You Lose"
+		$Label.text = "Bust You Lose"
 	elif getValueOfHand(yourHand) > getValueOfHand(player3Hand):
-		$Label.text = "you win"
+		$Label.text = "You Win"
 	elif getValueOfHand(yourHand) == getValueOfHand(player3Hand):
-		$Label.text = "push"
+		$Label.text = "Push"
 	else:
-		$Label.text = "you lose"
+		$Label.text = "You Lose"		
+
+
+func _on_button_pressed() -> void:
+	bet = $LineEdit.text
+	$AnimatedSprite2D.queue_free()
+	$AnimatedSprite2D2.queue_free()
+	$Button.queue_free()
+	$Label2.queue_free()
+	initDeck()
+	set_physics_process(false)
+	await initialDeal()
+	set_physics_process(true)
+	$AnimatedSprite2D3.visible = true
+	$AnimatedSprite2D4.visible = true
+	$Hit.visible = true
+	$Stand.visible = true
+	print(bet)
 	
-		
+
+
+func _on_line_edit_text_changed(new_text: String) -> void:
+	$Label2.text = new_text
+	pass # Replace with function body.
+
+
+func _on_hit_pressed() -> void:
+	hitPressed = true # Replace with function body.
+
+
+func _on_stand_pressed() -> void:
+	standPressed = true # Replace with function body.
