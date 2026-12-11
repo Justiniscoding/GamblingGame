@@ -25,6 +25,9 @@ func interaction() -> void:
 
 	scene.position.y = 320
 
+	if "machine" in scene:
+		scene.machine = self
+
 	ui_node.get_node("ColorRect").color.a = 0
 	ui_node.show()
 
