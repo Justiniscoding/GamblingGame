@@ -110,7 +110,7 @@ func _physics_process(delta: float) -> void:
 			if hitPressed:
 				deal(4)
 				hitPressed = false
-			if standPressed:
+			if standPressed or getValueOfHand(yourHand) > 21:
 				yourScore = getValueOfHand(yourHand)
 				currentTurn += 1
 				standPressed = false
@@ -231,7 +231,7 @@ func gameOver() -> void:
 	$Label.show()
 	if getValueOfHand(yourHand) > 21:
 		$Label.text = "BUST, YOU LOSE"
-	elif yourHand.size() == 2 and getValueOfHand(yourHand):
+	elif yourHand.size() == 2 and getValueOfHand(yourHand) == 21:
 		$Label.text = "BLACKJACK"
 		Global.change_money(int(bet) * 3)
 	elif getValueOfHand(yourHand) > getValueOfHand(player3Hand) or getValueOfHand(player3Hand) > 21:
