@@ -28,6 +28,21 @@ const card_hand_rotations := [
 
 const discard_position := Vector2(40, -32)
 
+enum PokerHand{
+	HIGH_CARD,
+	PAIR,
+	TWO_PAIR,
+	THREE_OF_A_KIND,
+	STRAIGHT,
+	FLUSH,
+	FULL_HOUSE,
+	FOUR_OF_A_KIND, 
+	STRAIGHT_FLUSH
+}
+
+var pool := 0
+var turn_number = 0
+
 func move_from_deck(pos: Vector2, rot: float) -> Node:
 	var rand_card = deck.pick_random()
 	rand_card.z_index = 999
@@ -83,6 +98,142 @@ func river() -> void:
 
 	card.flip()
 
+func cmax(numa, numb) -> int:
+	if numa == 1:
+		return numa
+	if numb == 1:
+		return numb
+
+	return max(numa, numb)
+
+func calculate_win() -> void:
+	for hand in hands:
+		var total_cards = hand.duplicate()
+		total_cards.append_array(board)
+
+		total_cards.sort_custom(func(a, b):
+			return a.card_number < b.card_number)
+
+		var best_hand := PokerHand.HIGH_CARD
+		var hand_high_card = 0
+		var other_high_card = 0
+	
+		var total_highest = 0
+		var total_second_highest = 0
+
+		for i in 7:
+			for j in range(i + 1, 7):
+				var highest = 0
+				var second_highest = 0
+
+				var num_suites := [0, 0, 0, 0]
+				var appearances := [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+				for index in total_cards.size():
+					if index == i or index == j:
+						continue
+					
+					var card = total_cards[index]
+
+					num_suites[card.suit] += 1
+					appearances[card.card_number - 1] += 1
+
+					if card.card_number > highest:
+						second_highest = highest
+						highest = card.card_number
+					elif card.card_number > second_highest:
+						second_highest = card.card_number
+				
+				var pair_count = 0
+				var three_of_a_kind_count = 0
+
+				if best_hand == PokerHand.HIGH_CARD and hand_high_card < highest:
+					hand_high_card = highest
+
+				for card_number in 13:
+					if appearances[card_number] == 4 and best_hand <= PokerHand.FOUR_OF_A_KIND:
+						best_hand = PokerHand.FOUR_OF_A_KIND
+						hand_high_card = card_number
+					if appearances[card_number] == 3:
+						three_of_a_kind_count += 1
+						if best_hand <= PokerHand.THREE_OF_A_KIND:
+							if best_hand == PokerHand.THREE_OF_A_KIND:
+								hand_high_card = cmax(card_number, hand_high_card)
+							else:
+								hand_high_card = card_number
+							best_hand = PokerHand.THREE_OF_A_KIND
+					if appearances[card_number] == 2:
+						pair_count += 1
+						if best_hand <= PokerHand.PAIR:
+							if best_hand == PokerHand.PAIR:
+								hand_high_card = cmax(card_number, hand_high_card)
+							else:
+								hand_high_card = card_number
+
+							best_hand = PokerHand.PAIR
+
+				var is_flush = false
+				var is_straight = false
+
+				for start in 10:
+					var segment_straight = true
+
+					for card_index in range(start, start + 5):
+						# ace is 1 but can also appear at end straight
+						if card_index != 13 and appearances[card_index] != 1 or card_index == 13 and appearances[0] != 1:
+							segment_straight = false
+							break
+					
+					if segment_straight:
+						is_straight = true
+						break
+
+				for suit in num_suites:
+					if suit == 5:
+						is_flush = true
+
+						if best_hand <= PokerHand.FLUSH:
+							if best_hand == PokerHand.FLUSH:
+								hand_high_card = cmax(hand_high_card, highest)
+							else:
+								hand_high_card = highest
+
+							best_hand = PokerHand.FLUSH
+
+				if pair_count == 2 and best_hand <= PokerHand.TWO_PAIR:
+					best_hand = PokerHand.TWO_PAIR
+				if pair_count == 1 and three_of_a_kind_count == 1 and best_hand <= PokerHand.FULL_HOUSE:
+					best_hand = PokerHand.FULL_HOUSE
+
+				if is_straight and is_flush:
+					if best_hand == PokerHand.STRAIGHT_FLUSH:
+						hand_high_card = cmax(highest, hand_high_card)
+					else:
+						hand_high_card = highest
+
+					best_hand = PokerHand.STRAIGHT_FLUSH
+				elif is_straight and best_hand <= PokerHand.STRAIGHT:
+					if best_hand == PokerHand.STRAIGHT:
+						hand_high_card = cmax(highest, hand_high_card)
+					else:
+						hand_high_card = highest
+
+					best_hand = PokerHand.STRAIGHT
+				elif is_flush and best_hand <= PokerHand.FLUSH:
+					if best_hand == PokerHand.FLUSH:
+						hand_high_card = cmax(highest, hand_high_card)
+					else:
+						hand_high_card = highest
+
+					best_hand = PokerHand.FLUSH
+
+
+				total_highest = cmax(highest, total_highest)
+				total_second_highest = cmax(second_highest, total_second_highest)
+
+		other_high_card = total_second_highest if hand_high_card == total_highest else total_highest
+
+
 func return_home() -> void:
 	for card in cards:
 		if not card.position.is_equal_approx(Vector2(40, 65)):
@@ -98,8 +249,35 @@ func reset_game() -> void:
 	board = []
 	hands = [[], [], []]
 
+func enable_buttons() -> void:
+	$Bet.disabled = false
+	$Fold.disabled = false
+	$Call.disabled = false
+	$Check.disabled = false
+
+func disable_buttons() -> void:
+	$Bet.disabled = true
+	$Fold.disabled = true
+	$Call.disabled = true
+	$Check.disabled = true
+
+func increase_pool(amount: int) -> void:
+	pool += amount
+
+	$Pool.text = "$" + str(pool)
+
+func cpu_actions() -> void:
+	disable_buttons()
+
+	# if turn_number == 0:
+	# 	if hands[0][0].card_number == hands[0][1].card_number:
+	# 		increase_pool()
+	
+	enable_buttons()
+
 func _ready() -> void:
-	Engine.time_scale = 16.0
+	disable_buttons()
+
 	hands = [[], [], []]
 	for i in 13:
 		for j in 4:
@@ -119,15 +297,11 @@ func _ready() -> void:
 			add_child(card)
 	
 	await deal()
-	await flop()
-	await turn()
-	await river()
 
-	for hand in hands:
-		print("hand")
-		for card in hand:
-			print(card)
+	enable_buttons()
 
-	# await get_tree().create_timer(2).timeout
-	#
-	# reset_game()
+	$Bet.pressed.connect(func ():
+		increase_pool(10))
+
+	$Next.pressed.connect(func():
+		cpu_actions())
