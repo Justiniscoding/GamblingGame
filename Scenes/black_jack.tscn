@@ -125,6 +125,7 @@ offset_top = 125.0
 offset_right = 117.0
 offset_bottom = 137.0
 theme_override_font_sizes/font_size = 2
+max_length = 5
 
 [node name="Hit" type="Button" parent="." unique_id=1715129136]
 visible = false
@@ -155,6 +156,8 @@ sprite_frames = SubResource("SpriteFrames_4042a")
 frame = 6
 
 [node name="Label" type="Label" parent="." unique_id=1764098670]
+visible = false
+z_index = 999
 texture_filter = 1
 offset_left = 37.0
 offset_top = 26.0

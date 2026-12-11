@@ -38,12 +38,6 @@ var currentTurn = 1
 
 var deck: Array
 
-func getBet() -> void:
-	var validBet = false
-	while !validBet:
-		if $AnimatedSprite2D/Button.pressed:
-			bet = $AnimatedSprite2D2/LineEdit.text
-
 func initDeck() -> void:
 	for i in 13:
 		for j in 4:
@@ -111,6 +105,10 @@ func _physics_process(delta: float) -> void:
 						currentTurn += 1
 						gameIsOver = true
 		else:
+			$AnimatedSprite2D3.visible = true
+			$AnimatedSprite2D4.visible = true
+			$Hit.visible = true
+			$Stand.visible = true
 			if hitPressed:
 				deal(4)
 				hitPressed = false
@@ -118,10 +116,10 @@ func _physics_process(delta: float) -> void:
 				yourScore = getValueOfHand(yourHand)
 				currentTurn += 1
 				standPressed = false
-				$Hit.queue_free()
-				$Stand.queue_free()
-				$AnimatedSprite2D3.queue_free() 
-				$AnimatedSprite2D4.queue_free()
+				$Hit.hide()
+				$Stand.hide()
+				$AnimatedSprite2D3.hide()
+				$AnimatedSprite2D4.hide()
 	else:
 		gameOver()			
 	
@@ -232,7 +230,7 @@ func deal(playerNum) -> void:
 	
 func gameOver() -> void:
 	set_physics_process(false)
-	$Label.z_index = 999
+	$Label.show()
 	if getValueOfHand(yourHand) > 21:
 		$Label.text = "BUST YOU LOSE"
 	elif yourHand.size() == 2 and getValueOfHand(yourHand):
@@ -247,27 +245,49 @@ func gameOver() -> void:
 	else:
 		$Label.text = "YOU LOSE"	
 	await get_tree().create_timer(2).timeout
-	queue_free()	
-	machine.im_about_to_die()
+	reset_game()
 
 func _on_button_pressed() -> void:
 	bet = $LineEdit.text
-	$AnimatedSprite2D.queue_free()
-	$AnimatedSprite2D2.queue_free()
-	$Button.queue_free()
-	$Label2.queue_free()
+	$AnimatedSprite2D.hide()
+	$AnimatedSprite2D2.hide()
+	$Button.hide()
+	$Label2.hide()
 	initDeck()
 	Global.change_money(-1 * int(bet))
 	set_physics_process(false)
 	await initialDeal()
 	set_physics_process(true)
-	$AnimatedSprite2D3.visible = true
-	$AnimatedSprite2D4.visible = true
-	$Hit.visible = true
-	$Stand.visible = true
-	print(bet)
 	
+func return_home() -> void:
+	for card in cards:
+		if not card.position.is_equal_approx(Vector2(122, 76)):
+			card.move_to(Vector2(122, 76), 0)
 
+			if not card.face_down:
+				card.flip()
+
+			deck.push_back(card)
+
+func reset_game() -> void:
+	$AnimatedSprite2D.show()
+	$AnimatedSprite2D2.show()
+	$Button.show()
+	$Label2.show()
+	$LineEdit.text = ""
+	$Label2.text = ""
+	$Label.hide()
+	yourHand = []
+	player1Hand = []
+	player2Hand = []
+	player3Hand = []
+	gameIsOver = false
+	currentTurn = 1
+	numOf11s = 0
+	hitPressed = false
+	standPressed = false
+
+	return_home()
 
 func _on_line_edit_text_changed(new_text: String) -> void:
 	$Label2.text = new_text

@@ -25,9 +25,6 @@ func interaction() -> void:
 
 	scene.position.y = 320
 
-	if "machine" in scene:
-		scene.machine = self
-
 	ui_node.get_node("ColorRect").color.a = 0
 	ui_node.show()
 
@@ -41,9 +38,6 @@ func interaction() -> void:
 	machine_tween.tween_property(scene, "position:y", 0, 0.2)
 
 	machine_tween.play()
-
-func im_about_to_die() -> void:
-	interaction()
 
 func exited() -> void:
 	if not scene:
