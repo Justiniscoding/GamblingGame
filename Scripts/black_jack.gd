@@ -267,13 +267,9 @@ func return_home() -> void:
 			deck.push_back(card)
 
 func reset_game() -> void:
-	$AnimatedSprite2D.show()
-	$AnimatedSprite2D2.show()
-	$Button.show()
-	$Label2.show()
-	$LineEdit.text = ""
-	$Label2.text = ""
+	$Bet.get_node("Bet Menu/LineEdit").text = ""
 	$Label.hide()
+	$Bet.show()
 	yourHand = []
 	player1Hand = []
 	player2Hand = []
