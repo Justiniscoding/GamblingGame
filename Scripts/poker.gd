@@ -47,6 +47,7 @@ var first_check = -1
 var max_bet = 0
 var did_action = false
 var game_over = false
+var player_did_fold := false
 
 func move_from_deck(pos: Vector2, rot: float) -> Node:
 	var rand_card = deck.pick_random()
@@ -182,10 +183,12 @@ func calculate_win() -> void:
 						if best_hand <= PokerHand.THREE_OF_A_KIND:
 							if best_hand == PokerHand.THREE_OF_A_KIND:
 								hand_high_card = cmax(card_number, hand_high_card)
+								if hand_high_card == card_number:
+									best_five = five_cards
 							else:
 								hand_high_card = card_number
+								best_five = five_cards
 							best_hand = PokerHand.THREE_OF_A_KIND
-							best_five = five_cards
 					if appearances[card_number - 1] == 2:
 						pair_count += 1
 						if best_hand <= PokerHand.PAIR:
@@ -281,23 +284,24 @@ func calculate_win() -> void:
 		print("the highest was ", total_highest)
 		print("the second highest was ", total_second_highest)
 
-		if best_hand > overall_best_hand:
-			overall_best_hand = best_hand
-			overall_hand_high_card = hand_high_card
-			overall_other_high_card = other_high_card
-			player_hand_best = true if hand == hands[1] else false
-			overall_best_five = best_five
-		elif best_hand == overall_best_hand:
-			if cmax(overall_hand_high_card, hand_high_card) == hand_high_card:
+		if hand_index != 2 or not player_did_fold:
+			if best_hand > overall_best_hand:
+				overall_best_hand = best_hand
 				overall_hand_high_card = hand_high_card
 				overall_other_high_card = other_high_card
 				player_hand_best = true if hand == hands[1] else false
 				overall_best_five = best_five
-			elif overall_hand_high_card == hand_high_card:
-				if cmax(overall_other_high_card, other_high_card) == other_high_card:
+			elif best_hand == overall_best_hand:
+				if cmax(overall_hand_high_card, hand_high_card) == hand_high_card:
+					overall_hand_high_card = hand_high_card
 					overall_other_high_card = other_high_card
-					overall_best_five = best_five
 					player_hand_best = true if hand == hands[1] else false
+					overall_best_five = best_five
+				elif overall_hand_high_card == hand_high_card:
+					if cmax(overall_other_high_card, other_high_card) == other_high_card:
+						overall_other_high_card = other_high_card
+						overall_best_five = best_five
+						player_hand_best = true if hand == hands[1] else false
 
 		get_node("Hand" + str(hand_index)).frame = best_hand
 
@@ -339,9 +343,19 @@ func calculate_win() -> void:
 	for card in cards:
 		if not card in deck and not card in overall_best_five and not card.grayscale:
 			card.toggle_grayscale()
+	
+	if player_hand_best:
+		Global.change_money(pot)
+	
+	await get_tree().create_timer(2.0).timeout
+
+	reset_game()
 
 func return_home() -> void:
 	for card in cards:
+		card.z_index = 1
+		if card.grayscale:
+			card.toggle_grayscale()
 		if not card.position.is_equal_approx(Vector2(40, 65)):
 			card.move_to(Vector2(40, 65), 0)
 
@@ -354,6 +368,46 @@ func reset_game() -> void:
 	return_home()
 	board = []
 	hands = [[], [], []]
+	pot = 0
+	turn_number = 0
+	in_for = [0, 0, 0]
+	first_check = -1
+	max_bet = 0
+	did_action = false
+	game_over = false
+	player_did_fold = false
+	$In1.text = "$0"
+	$In2.text = "$0"
+	$In3.text = "$0"
+	$Pot.text = "$0"
+	hide_buttons()
+	$Bet.change_button($Bet.ButtonType.BET)
+
+	for i in range(1, 4):
+		# get_node("Hand" + str(i)).hide()
+		# get_node("Hand" + str(i) + "Flipped").hide()
+		# get_node("Hand" + str(i)).scale.y = 0.0
+		# get_node("Hand" + str(i) + "Flipped").scale.y = 0.0
+		await get_tree().create_timer(0.2).timeout
+
+		var tween = get_tree().create_tween()
+
+		tween.tween_property(get_node("Hand" + str(i) + "Flipped"), "scale:y", 1.0, 0.15)
+		tween.tween_property(get_node("Hand" + str(i)), "scale:y", 0.0, 0.15)
+
+		tween.play()
+
+		await tween.finished
+
+		await Global.quick_tween(get_node("Hand" + str(i)), "modulate:a", 0.0, 0.1).finished
+
+		get_node("Hand" + str(i) + "Flipped").hide()
+		get_node("Hand" + str(i)).hide()
+
+	await get_tree().create_timer(3.0).timeout
+
+	await deal()
+	cpu_actions()
 
 func hide_buttons() -> void:
 	$Bet.get_node("Bet Menu/LineEdit").text = ""
@@ -395,7 +449,7 @@ func cpu_actions() -> void:
 		if game_over:
 			return
 
-	if first_check == ((turn_number - 1) % 3) and first_check != -1 and did_action:
+	if first_check == ((turn_number) % 3) and first_check != -1 and did_action:
 		did_action = false
 		print("showing turn ", turn_number)
 		await show_next_cards()
@@ -476,7 +530,7 @@ func cpu_actions() -> void:
 			if game_over:
 				return
 
-		if first_check == ((turn_number - 1) % 3) and first_check != -1 and did_action:
+		if first_check == ((turn_number - 1) % 3) and did_action:
 			did_action = false
 			print("showing turn ", turn_number)
 			await show_next_cards()
@@ -486,11 +540,11 @@ func cpu_actions() -> void:
 
 		if pot != 0:
 			$Bet.change_button($Bet.ButtonType.RAISE)
-			$Fold.show()
 		$Bet.show()
 
 		if in_for[1] != max_bet:
 			$Call.show()
+			$Fold.show()
 		else:
 			$Check.show()
 	else:
@@ -517,6 +571,8 @@ func _ready() -> void:
 
 			add_child(card)
 	
+	await get_tree().create_timer(1.0).timeout
+
 	await deal()
 
 	cpu_actions()
@@ -541,7 +597,7 @@ func _ready() -> void:
 		else:
 			did_action = true
 			turn_number += 1
-			Global.change_money(max_bet - in_for[1])
+			Global.change_money(in_for[1] - max_bet)
 			increase_pot(max_bet - in_for[1])
 			in_for[1] = max_bet
 			$In2.text = "$" + str(in_for[1])
@@ -555,5 +611,10 @@ func _ready() -> void:
 		cpu_actions())
 	
 	$Fold.was_pressed.connect(func ():
-		pass)
+		hide_buttons()
+		player_did_fold = true
+		hands[1][0].toggle_grayscale()
+		hands[1][1].toggle_grayscale()
+		while not game_over:
+			await show_next_cards())
 
